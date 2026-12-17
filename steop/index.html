@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STEOP Soziologie lernen</title>
+<meta name="claude:search" content="Lernseite für die Soziologie-STEOP mit dem ersten Modul zu Georg Simmels Exkurs über die soziale Begrenzung (1908). Man liest eine Zusammenfassung, sucht Fachbegriffe im Glossar, lernt mit Karteikarten, macht ein Multiple-Choice-Quiz und sammelt eigene Alltagsbeispiele für die Arbeitsaufgabe. Schwarz-weiß mit roter Grenzlinie als Leitmotiv, handytauglich mit Navigationsleiste unten. Ähnlich einer Lern-App oder einem digitalen Skriptum.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101010);--ink:light-dark(#141414,#f1f1f1);--mute:light-dark(#5b5b5b,#a9a9a9);
+--grey:light-dark(#efefef,#1c1c1c);--line:light-dark(#d9d9d9,#2e2e2e);
+--red:light-dark(#e4002b,#ff4b5f);--redsoft:light-dark(#fde6ea,#3a1218);--ok:light-dark(#0b7a3b,#4cd387);--oksoft:light-dark(#e3f4ea,#10291b);
+--hero:#141414;--heroink:#f4f4f4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(26px,4vw,38px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.read{max-width:68ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{font-weight:800;font-stretch:112%;text-decoration:none;font-size:17px}
+.brand b{color:var(--red)}
+.crumb{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* hero */
+.hero{background:var(--hero);color:var(--heroink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero p{color:#cfcfcf;max-width:46ch}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:300px}}
+.kicker{font-size:15px;color:#ff6b7c;font-weight:600;margin-bottom:8px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:24px}
+.stat{background:var(--bg);padding:16px}
+.stat b{display:block;font-size:clamp(30px,5vw,44px);font-stretch:112%;line-height:1}
+.stat span{font-size:14px;color:var(--mute)}
+.bar{height:8px;background:var(--grey);margin-top:10px}
+.bar i{display:block;height:100%;background:var(--red)}
+
+/* module list */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+.mod{display:block;text-decoration:none;padding:18px;background:var(--grey);min-height:132px;position:relative}
+.mod.on{background:var(--red);color:#fff}
+.mod h3{margin-bottom:6px}
+.mod p{font-size:14px;margin:0;opacity:.85}
+.mod .tag{position:absolute;right:14px;top:14px;font-size:13px;opacity:.8}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.go a{display:block;padding:16px;border:2px solid var(--ink);text-decoration:none;font-weight:700}
+.go a span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+
+/* summary */
+.secnav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:12px 0 4px;scrollbar-width:thin}
+.secnav a{flex:none;font-size:14px;padding:8px 12px;background:var(--grey);text-decoration:none;white-space:nowrap}
+.secnav a.done{background:var(--oksoft);color:var(--ok)}
+.sec{border-top:2px solid var(--ink);padding-top:18px;margin-top:28px}
+.sec ul{padding-left:1.2em;margin:0 0 1em}.sec li{margin-bottom:.4em}
+blockquote{margin:0 0 1em;padding:10px 14px;border-left:4px solid var(--red);background:var(--grey);font-style:italic}
+blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:4px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:none;font-weight:600}
+.chk[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.memo{background:var(--redsoft);padding:14px 16px;margin:0 0 1em}
+.memo b{color:var(--red)}
+.steps{display:grid;gap:8px;margin:0 0 1em}
+.steps div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
+.steps .b{height:30px;background:var(--ink);color:var(--bg);display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.steps .b.r{background:var(--red);color:#fff}
+.steps small{font-size:14px;color:var(--mute)}
+
+/* glossary */
+.search{width:100%;font-size:17px;padding:12px 14px;border:2px solid var(--ink);background:var(--bg);border-radius:0;min-height:48px}
+.gl{margin-top:16px;display:grid;gap:12px}
+.term{border:1px solid var(--line);padding:16px}
+.term h3{margin-bottom:6px}
+.term .def{margin-bottom:8px}
+.term .ex{font-size:15px;background:var(--grey);padding:8px 12px}
+.term .q{font-size:14px;color:var(--mute);font-style:italic;margin-top:8px}
+mark{background:var(--redsoft);color:inherit}
+
+/* cards */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pill{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:none;font-weight:600}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.card{border:2px solid var(--ink);min-height:250px;padding:22px;display:flex;flex-direction:column;justify-content:center;background:var(--bg);width:100%;text-align:left;font-size:20px;line-height:1.35}
+.card small{font-size:13px;color:var(--mute);margin-bottom:10px;display:block}
+.card.back{background:var(--grey);border-color:var(--red)}
+.card .a{font-size:18px}
+.cardbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.big{min-height:52px;border:0;font-weight:700;font-size:17px}
+.big.no{background:var(--redsoft);color:var(--red)}
+.big.yes{background:var(--ok);color:#fff}
+.big.flip{background:var(--ink);color:var(--bg);grid-column:1/-1}
+.deckbar{display:flex;gap:2px;height:10px;margin:8px 0 4px}
+.deckbar i{flex:1;background:var(--grey)}.deckbar i.ok{background:var(--ok)}.deckbar i.ag{background:var(--red)}
+.cnt{font-size:14px;color:var(--mute)}
+
+/* quiz */
+.qbox{border:2px solid var(--ink);padding:20px}
+.qbox h3{font-size:20px}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--oksoft)}
+.opt.wrong{border-color:var(--red);background:var(--redsoft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.expl{padding:12px 14px;background:var(--grey);margin-bottom:12px}
+.qtop{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.score{font-size:clamp(48px,10vw,80px);font-weight:800;font-stretch:112%;line-height:1;color:var(--red)}
+.act{min-height:48px;padding:0 18px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
+.act.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+
+/* alltag */
+.task{background:var(--ink);color:var(--bg);padding:18px}
+.task p:last-child{margin:0}
+.cons{display:grid;gap:16px;margin-top:20px}
+.con{border-top:6px solid var(--red);background:var(--grey);padding:18px}
+.con ul{padding-left:1.2em;margin:.3em 0 .8em}.con li{margin-bottom:.35em}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px;font-size:15px}
+.cmp div{background:var(--bg);padding:10px 12px}
+.cmp b{display:block;font-size:14px;color:var(--red)}
+@media(max-width:520px){.cmp{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:96px;padding:10px 12px;border:2px solid var(--line);background:var(--bg);font-size:16px;border-radius:0;resize:vertical}
+textarea:focus{border-color:var(--ink)}
+.saved{font-size:13px;color:var(--ok);min-height:1.2em}
+
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs a{min-height:60px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:13px;font-weight:600;text-align:center;padding:4px 2px;border-top:4px solid transparent}
+nav.tabs a[aria-current=page]{border-top-color:var(--red);color:var(--red)}
+@media(min-width:900px){nav.tabs{left:50%;right:auto;transform:translateX(-50%);width:720px;bottom:16px;border:2px solid var(--ink)}nav.tabs a{font-size:15px}}
+.view{display:none}.view.on{display:block}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){.opt,.chk,.pill{transition:background .15s,border-color .15s}}
+html:not(.js) nav.tabs{display:none}html:not(.js) body{padding-bottom:0}
+.js #nojs{display:none}
+.nj-note{background:var(--red);color:#fff;padding:14px 16px;font-size:15px}
+.nj-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.nj-links a{padding:10px 14px;background:var(--grey);text-decoration:none;font-weight:600}
+#nojs details{border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}
+#nojs summary{cursor:pointer;font-weight:600;min-height:28px}
+#nojs details[open] summary{margin-bottom:8px}
+#nojs .qopt{margin:4px 0 4px 1em}
+#nojs .nj{border-top:2px solid var(--ink);margin-top:32px;padding-top:16px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#start">STEOP <b>Soziologie</b></a><span class="crumb" id="crumb">Modul: Simmel, Soziale Begrenzung</span></div></header>
+
+<main>
+<div id="nojs"><div class="band"><div class="wrap read">
+<div class="nj-note"><b>Einfache Ansicht.</b> Diese Vorschau (z. B. in WhatsApp) zeigt alle Inhalte, aber ohne Abhaken, Punkte und Notizen. Für die volle Version: oben auf Teilen tippen und die Datei in Safari oder Chrome öffnen.</div>
+<h1 style="margin-top:20px">Simmel: Soziale Begrenzung</h1>
+<p class="mute">Georg Simmel, <i>Soziologie</i>, 1908, Kap. IX, „Exkurs über die soziale Begrenzung“, S. 467–470.</p>
+<div class="nj-links"><a href="#nj-text">Zusammenfassung</a><a href="#nj-begriffe">Begriffe</a><a href="#nj-karten">Karteikarten</a><a href="#nj-quiz">Quiz</a><a href="#nj-alltag">Alltag & Aufgabe</a></div>
+<div class="memo"><b>In einem Satz:</b> Grenzen sind nicht zuerst Linien im Raum, sondern soziale Vorgänge zwischen Menschen und Gruppen. Wenn sie sich im Raum festmachen, werden sie klar und sicher, aber auch starr. Und wer eine genau begrenzte Teilhabe an einer Gruppe hat, steht in einer sachlicheren, „objektiveren“ Beziehung zu ihr als jemand, der ganz dazugehört.</div>
+<section class="nj" id="nj-text"><h2>Zusammenfassung</h2><article class="sec"><h3 style="font-size:22px">Worum geht es? Text und Kontext</h3>
+<p>Georg Simmel (1858–1918) gilt als einer der Gründerväter der deutschsprachigen Soziologie. Er versteht Gesellschaft nicht als festes Ding, sondern als <b>Wechselwirkung</b> zwischen Menschen. Die Soziologie soll die <b>Formen der Vergesellschaftung</b> untersuchen: wiederkehrende Muster wie Über- und Unterordnung, Konkurrenz, Geheimnis oder eben die <b>Grenze</b>, unabhängig davon, mit welchem Inhalt (Wirtschaft, Religion, Familie) sie gefüllt sind.</p>
+<p>Der Text ist ein kurzer Exkurs aus dem Kapitel „Der Raum und die räumlichen Ordnungen der Gesellschaft“. Im Kurs dient er als Beispiel dafür, wie <b>Theorien als Werkzeuge</b> funktionieren: Simmels abstrakte Begriffe sollen helfen, Alltagsbeobachtungen zu ordnen und zu deuten.</p>
+<blockquote>„Die Grenze ist nicht eine räumliche Tatsache mit soziologischen Wirkungen, sondern eine soziologische Tatsache, die sich räumlich formt.“<cite>Simmel 1908, aus demselben Raum-Kapitel (nicht im Auszug, aber der bekannteste Satz dazu)</cite></blockquote></article><article class="sec"><h3 style="font-size:22px">Die Grenze macht Koexistenz möglich</h3>
+<p>Simmel beginnt allgemein: In fast allen Beziehungen zwischen Individuen und Gruppen wird die <b>Grenze</b> wichtig. Wo die Interessen zweier „Elemente“ demselben Objekt gelten, können sie nur nebeneinander bestehen (<b>Koexistenz</b>), wenn eine Grenzlinie ihre <b>Sphären</b> trennt.</p>
+<ul><li><b>Rechtsgrenze:</b> beendet den Streit, weil festgelegt ist, wem was zusteht.</li><li><b>Machtgrenze:</b> kann der Anfang eines Streits sein, weil sie nur so lange hält, wie die Kräfte verteilt sind.</li></ul>
+<blockquote>„… dass eine Grenzlinie innerhalb des Objekts ihre Sphären scheidet – sei diese nun als Rechtsgrenze das Ende des Streites oder als Machtgrenze vielleicht sein Anfang.“<cite>S. 467 f.</cite></blockquote></article><article class="sec"><h3 style="font-size:22px">Grenzen zwischen Persönlichkeiten</h3>
+<p>Simmels erstes Beispiel hat mit Raum gar nichts zu tun: das Wissen über andere Menschen. Was uns jemand bewusst zeigt, sind nur <b>Bruchstücke</b>. Damit wir ihn verstehen und „mit ihm rechnen“ können, ergänzen wir diese Fragmente durch Schlüsse, Deutungen und Interpolationen. Das ist ein <b>soziales Recht auf Eindringen</b> in den Anderen.</p>
+<p>Dem steht sein <b>Recht auf Diskretion</b> gegenüber: sein „Privateigentum an seinem seelischen Sein“. Die Grenze zwischen erlaubter Konstruktion des Anderen und <b>psychologischer Indiskretion</b> ist <b>prekär</b>, also unsicher und umstritten.</p>
+<p>Wo diese Linie liegt, hängt von der <b>Struktur der Gesellschaft</b> ab:</p>
+<ul><li>In „primitiv-undifferenzierten“ Zeiten ist das Recht auf solche <b>Grenzerweiterungen</b> größer, das Interesse daran geringer. In individualisierten, komplizierten Verhältnissen ist es umgekehrt.</li><li>Bei Geschäftsverhandlungen liegt sie anders als zwischen Eltern und Kindern, bei Diplomaten anders als unter Kriegskameraden.</li></ul></article><article class="sec"><h3 style="font-size:22px">Verräumlichung: Klarheit und Erstarrung</h3>
+<p>Warum steht dieses Beispiel in einem Raum-Kapitel? Simmel will den <b>Kontrast</b> zeigen: Grenzen zwischen Persönlichkeiten sind unsichtbar und unsicher. Wird eine Grenze dagegen <b>verräumlicht</b>, also in eine Linie im Raum „investiert“, bekommt sie eine „unvergleichliche Festigkeit und Anschaulichkeit“.</p>
+<blockquote>„Jede Grenze ist ein seelisches, näher: ein soziologisches Geschehen; aber durch dessen Investierung in einer Linie im Raum gewinnt das Gegenseitigkeitsverhältnis … eine Klarheit und Sicherheit – freilich oft auch eine Erstarrung …“<cite>S. 468</cite></blockquote>
+<div class="steps">
+<div><span class="b">Ohne Raum</span><small>bleibt die Grenze im <i>status nascendi</i>: im Entstehen, verhandelbar, unklar.</small></div>
+<div><span class="b r">Mit Raum</span><small>wird sie sichtbar, sicher, eindeutig, aber auch starr und schwer veränderbar.</small></div>
+</div></article><article class="sec"><h3 style="font-size:22px">Teilhabe: Voll- und Teilgenossen</h3>
+<p>Das zweite große „Begrenzungsproblem“: Mitglieder einer Gruppe (eines <b>Kollektivgebildes</b>) haben in unterschiedlichem Maß an ihr <b>teil</b>. Es gibt <b>Vollgenossen</b> und <b>Halb- oder Viertelsgenossen</b>. Das erzeugt drei Arten von Grenzen:</p>
+<ul><li>zwischen dem Teilgenossen und der Gesamtheit, zu der er trotzdem gehört,</li><li>innerhalb der Gruppe: Rechte und Pflichten reichen für manche weiter als für andere,</li><li>innerhalb des Individuums: zwischen dem Teil der Persönlichkeit, der dazugehört, und dem Teil, der draußen bleibt.</li></ul>
+<p><b>Tragik:</b> Die Gruppe rechnet jemandem nur teilweise zu, er selbst fühlt sich aber <b>ganz</b> zugehörig. Die äußere Grenze hat innen keine Entsprechung.</p></article><article class="sec"><h3 style="font-size:22px">Genaue Grenzen machen Beziehungen objektiv</h3>
+<p>Die Rechte und Pflichten des <b>Teilgenossen</b> sind genauer festgelegt als die des Vollgenossen. Der Vollgenosse nimmt am <b>ganzen Schicksal</b> der Gruppe teil, was auf ihn zukommt, kann man vorher nicht festlegen. Der Teilgenosse hat eine Beziehung zu bestimmten, angebbaren Seiten der Gruppe.</p>
+<p>Wichtig: Das ist <b>kein Unterschied der Intensität</b> (schwächere Bindung), <b>sondern der Extensität</b> (geringerer Umfang). Und je genauer die Grenze, desto <b>objektiver</b> wird das Verhältnis.</p>
+<div class="steps">
+<div><span class="b">Dienstmädchen</span><small>gehört „organisch“ zum Haus, Aufgaben wechseln mit dem Hausleben, teilt Stimmung und Schicksal.</small></div>
+<div><span class="b r">Aufwartefrau</span><small>für genau begrenzte Leistungen und Stunden gemietet, rein sachliches Verhältnis aus Rechten und Pflichten.</small></div>
+</div>
+<p>Das „größte Beispiel“: der Wandel von der <b>mittelalterlichen Einung</b>, die den <b>ganzen Menschen</b> beanspruchte und dafür solidarisch mit ihm war, zur <b>modernen Vereinigung</b>, die ein begrenztes Leistungsquantum gegen ein begrenztes Gegenleistungsquantum tauscht. Begrenzung und <b>Objektivierung</b> gehören zusammen.</p></article><article class="sec"><h3 style="font-size:22px">Gilden: Wo endet die Solidarität?</h3>
+<p>Schon im Mittelalter gab es Zugehörigkeitsgrenzen. Simmel vergleicht Gilden:</p>
+<ul><li><b>Angelsächsische Gilde (11. Jh.):</b> Tötet ein Mitglied aus Notwehr oder gerechter Rache, zahlen alle mit am <b>Wergeld</b> (Sühnegeld). Tut er es aus Torheit oder Übermut, trägt er die Schuld allein. Das Handeln reicht nur in die Gruppe hinein, <b>soweit es sittlich ist</b>.</li><li><b>Andere Gilden:</b> keine Grenze, „let all bear it, let all share the same lot“.</li><li><b>Eine dänische Gilde</b> schreibt sogar vor, einem Mörder zur Flucht zu verhelfen.</li></ul>
+<p>Im ersten Fall gibt es also eine <b>Grenzlinie zwischen Gesamtheit und Individuum</b>, jenseits derer der Einzelne auf sich gestellt ist.</p></article><article class="sec"><h3 style="font-size:22px">Der Inhalt entscheidet mit</h3>
+<p>Bei Begrenzungen ist der <b>Inhalt</b> wichtiger als bei anderen sozialen Formen. Manche Inhalte widersetzen sich einer genauen, quantitativen Aufteilung:</p>
+<ul><li><b>Tertiarier</b> (Franziskus): Laien schließen sich einem Orden an, ohne Mönche zu werden, mit bestimmten Übungen und Zahlungen, und erhalten dafür bestimmte religiöse Vorteile. Für Simmel passt diese „sorgfältige Abwägung des Drinnen und Draußen“ nicht zur <b>Absolutheit des Religiösen</b>.</li><li>Meist zwingt ein <b>begrenztes</b> gemeinsames Gut die Beteiligten, sich gegenseitig zu begrenzen. Bei manchen Gütern fällt das weg: auf der <b>Gemeindewiese</b> kann jeder so viel Vieh weiden lassen, wie er besitzt, und am <b>Reich Gottes</b> kann jeder ganz teilhaben, ohne anderen etwas wegzunehmen.</li></ul>
+<div class="memo"><b>Für die Prüfung merken:</b> Grenze = soziologisches Geschehen · Verräumlichung = Klarheit + Erstarrung · Teilhabe in Graden · Teilgenosse = Extensität, nicht Intensität · genaue Begrenzung = Objektivierung · Inhalt bestimmt, ob Begrenzung sinnvoll ist.</div></article></section>
+<section class="nj" id="nj-begriffe"><h2>Begriffe</h2><div class="gl"><div class="term"><h3>Grenze / Begrenzung</h3><div class="def">Eine Linie, die die Sphären zweier Elemente (Personen, Gruppen) trennt, deren Interessen demselben Objekt gelten. Für Simmel zuerst ein soziales und seelisches Geschehen, erst danach eine Linie im Raum.</div><div class="ex"><b>Heute:</b> Die Hecke zum Nachbarn, das eigene Fach im WG-Kühlschrank, „das ist mein Platz“ im Hörsaal.</div><div class="q">„Jede Grenze ist ein seelisches, näher: ein soziologisches Geschehen.“</div></div><div class="term"><h3>Sphäre</h3><div class="def">Der Bereich, über den jemand verfügt oder in dem seine Interessen gelten. Grenzen scheiden Sphären voneinander.</div><div class="ex"><b>Heute:</b> Dein Zimmer in der WG gegenüber Küche und Bad als gemeinsamer Sphäre.</div><div class="q">„… dass eine Grenzlinie innerhalb des Objekts ihre Sphären scheidet.“</div></div><div class="term"><h3>Koexistenz</h3><div class="def">Das Nebeneinander-Bestehen zweier Elemente mit Interesse am selben Objekt. Sie wird erst durch eine Grenze möglich.</div><div class="ex"><b>Heute:</b> Zwei Teams teilen sich einen Trainingsplatz mit festen Hälften oder Zeiten.</div><div class="q">„… hängt die Möglichkeit ihrer Koexistenz daran, dass eine Grenzlinie …“</div></div><div class="term"><h3>Rechtsgrenze</h3><div class="def">Eine durch Recht festgelegte Grenze. Sie beendet den Streit, weil klar ist, was wem zusteht.</div><div class="ex"><b>Heute:</b> Grundbuch und vermessene Grundstücksgrenze, Mietvertrag mit genau beschriebener Wohnung.</div><div class="q">„… als Rechtsgrenze das Ende des Streites …“</div></div><div class="term"><h3>Machtgrenze</h3><div class="def">Eine Grenze, die nur auf Kräfteverhältnissen beruht. Sie kann der Anfang eines Streites sein.</div><div class="ex"><b>Heute:</b> Wer im Großraumbüro zuerst kommt, besetzt den besten Tisch, bis jemand protestiert.</div><div class="q">„… oder als Machtgrenze vielleicht sein Anfang.“</div></div><div class="term"><h3>Persönlichkeitssphäre</h3><div class="def">Der innere Bereich eines Menschen, über dessen Offenbarung nur er allein verfügt. Andere dürfen ihn nur bis zu einer gewissen Linie „decken“.</div><div class="ex"><b>Heute:</b> Was du in deinen Tagebuch-Notizen oder privaten Chats schreibst.</div><div class="q">„… die unverletzliche Sphäre dieses Andern …, über deren Offenbarung nur er ganz allein zu verfügen hat.“</div></div><div class="term"><h3>Diskretion</h3><div class="def">Das Recht, dass andere nicht in die eigenen Intimitäten eindringen, auch nicht durch Nachgrübeln und Kombinieren. Simmel nennt es „Privateigentum an seinem seelischen Sein“.</div><div class="ex"><b>Heute:</b> Nicht nachfragen, warum jemand plötzlich nicht mehr zum Training kommt.</div><div class="q">„… sein Privateigentum an seinem seelischen Sein, sein Recht auf Diskretion.“</div></div><div class="term"><h3>Psychologische Indiskretion</h3><div class="def">Das Eindringen in die Seele eines Anderen gegen seinen Willen. Die Grenze zur erlaubten „Konstruktion der fremden Seele“ ist prekär.</div><div class="ex"><b>Heute:</b> Aus alten Instagram-Posts eines Dates seine Beziehungsgeschichte rekonstruieren.</div><div class="q">„Wo aber liegt die Grenze zwischen der erlaubten, ja unerlässlichen Konstruktion der fremden Seele und dieser psychologischen Indiskretion?“</div></div><div class="term"><h3>Soziales Recht auf Eindringen</h3><div class="def">Damit Zusammenleben funktioniert, müssen wir mehr über andere wissen, als sie zeigen. Wir ergänzen Fragmente durch Schlüsse und Deutungen zu einem „ganzen Menschen“.</div><div class="ex"><b>Heute:</b> Aus Tonfall und Emoji erraten, ob eine Freundin wirklich „passt schon“ meint.</div><div class="q">„Diesem zweifellosen sozialen Rechte auf Eindringen in den Andern, mag er es wollen oder nicht …“</div></div><div class="term"><h3>Grenzerweiterung</h3><div class="def">Das Verschieben der Grenze in die Sphäre des Anderen hinein, etwa psychologisch: mehr über ihn wissen wollen und dürfen. Wie weit das geht, hängt von der Gesellschaftsstruktur ab.</div><div class="ex"><b>Heute:</b> Eltern, die per Standortfreigabe sehen, wo ihr Kind gerade ist.</div><div class="q">„… wird das Recht zu diesen psychologischen Grenzerweiterungen größer, das Interesse daran aber vielleicht geringer sein …“</div></div><div class="term"><h3>Verräumlichung</h3><div class="def">Eine soziale Grenze wird in eine Linie im Raum „investiert“ oder „projiziert“. Dadurch wird sie anschaulich, klar und sicher, aber auch starr.</div><div class="ex"><b>Heute:</b> Eine Schranke vor dem Parkplatz, die Linie vor dem Bankschalter, Staatsgrenzen.</div><div class="q">„… durch dessen Investierung in einer Linie im Raum gewinnt das Gegenseitigkeitsverhältnis … eine Klarheit und Sicherheit.“</div></div><div class="term"><h3>Erstarrung</h3><div class="def">Die Kehrseite der Verräumlichung: Eine räumlich fixierte Grenze ist schwer zu verändern, auch wenn sich die Beziehungen wandeln.</div><div class="ex"><b>Heute:</b> Eine Mauer bleibt stehen, auch wenn die Nachbarn längst befreundet sind.</div><div class="q">„… freilich oft auch eine Erstarrung …“</div></div><div class="term"><h3>Status nascendi</h3><div class="def">Lateinisch „im Zustand des Entstehens“. So bleibt eine Grenze, solange sie nicht räumlich fixiert ist: offen, unfertig, immer neu verhandelt.</div><div class="ex"><b>Heute:</b> Wer in einer neuen Freundschaft wie viel von sich erzählt, ist noch offen.</div><div class="q">„… und deshalb immer sozusagen im status nascendi verharrt.“</div></div><div class="term"><h3>Wechselwirkung / Gegenseitigkeitsverhältnis</h3><div class="def">Simmels Grundidee: Gesellschaft entsteht aus dem gegenseitigen Einwirken von Menschen. Auch die Grenze ist ein solches Verhältnis mit positiven und negativen Seiten.</div><div class="ex"><b>Heute:</b> Die Grenze zu den Nachbarn verbindet auch: Man muss sich über sie verständigen.</div><div class="q">„… gewinnt das Gegenseitigkeitsverhältnis nach seinen positiven und negativen Seiten …“</div></div><div class="term"><h3>Formen der Vergesellschaftung</h3><div class="def">Untertitel des Buchs. Simmel untersucht wiederkehrende Formen sozialer Beziehungen (Grenze, Geheimnis, Streit), getrennt von ihren Inhalten.</div><div class="ex"><b>Heute:</b> Die Form „Teilmitgliedschaft“ gibt es im Sportverein, im Orden und im Fitnessstudio.</div><div class="q">„Soziologie. Untersuchungen über die Formen der Vergesellschaftung“ (1908)</div></div><div class="term"><h3>Teilhabe / Partizipation</h3><div class="def">Das Maß, in dem jemand an einer Gruppe teilnimmt. Für Simmel ein „Begrenzungsproblem ersten Ranges“, weil Mitglieder in verschiedenem Maß dazugehören.</div><div class="ex"><b>Heute:</b> Ordentliche Studierende gegenüber Gasthörer:innen an der Uni.</div><div class="q">„… Verschiedenheit der Maße, in denen einzelne Mitglieder von Kollektivgebilden an diesen teilhaben.“</div></div><div class="term"><h3>Kollektivgebilde / Gemeinschaft</h3><div class="def">Eine Gruppe, Genossenschaft oder Vereinigung, an der Einzelne teilhaben.</div><div class="ex"><b>Heute:</b> Verein, Studienrichtung, WG, Discord-Server.</div><div class="q">„… dass einzelne Mitglieder von Kollektivgebilden an diesen teilhaben.“</div></div><div class="term"><h3>Vollgenosse</h3><div class="def">Ein Mitglied, das am ganzen Inhalt und Schicksal der Gruppe teilhat. Seine Rechte und Pflichten sind nicht im Voraus genau festgelegt.</div><div class="ex"><b>Heute:</b> Ein Familienmitglied: Was die Familie trifft, trifft dich mit.</div><div class="q">„… indem dieser an dem ganzen Inhalt und dem ganzen Schicksal der Vereinigung teilhat …“</div></div><div class="term"><h3>Halb-, Viertels- oder Teilgenosse</h3><div class="def">Ein Mitglied mit begrenzter Teilhabe. Seine Rechte und Pflichten sind genauer festgelegt und relativ unabhängig vom Gesamtschicksal der Gruppe.</div><div class="ex"><b>Heute:</b> Fördermitglied im Verein: zahlt Beitrag, darf zum Fest, trainiert aber nicht mit.</div><div class="q">„Es ist bezeichnend und gerechtfertigt, dass die Rechte und Pflichten des Teilgenossen … genauer fixiert zu sein pflegen.“</div></div><div class="term"><h3>Intensität vs. Extensität</h3><div class="def">Der Teilgenosse hat keine schwächere (Intensität), sondern eine weniger umfassende (Extensität) Beziehung zur Gruppe. Er ist mit bestimmten Seiten verbunden, nicht mit allen.</div><div class="ex"><b>Heute:</b> Ein Werkstudent kann sehr engagiert sein, ist aber nur für ein Projekt zuständig.</div><div class="q">„… also nicht ein Unterschied der Intensität, sondern der Extensität.“</div></div><div class="term"><h3>Tragik der Zugehörigkeit</h3><div class="def">Wenn die Gruppe jemanden nur teilweise zurechnet, er sich aber ganz zugehörig fühlt. Die äußere Grenze hat in ihm keine Entsprechung.</div><div class="ex"><b>Heute:</b> Die Praktikantin, die sich als Teil des Teams fühlt, aber nicht zur Klausur eingeladen wird.</div><div class="q">„… es sich von sich aus ganz dahin gehörig fühlt, wo ihm nur eine partielle Zugehörigkeit eingeräumt wird.“</div></div><div class="term"><h3>Objektivierung</h3><div class="def">Je genauer die Teilhabe begrenzt ist, desto sachlicher und unpersönlicher („objektiver“) wird das Verhältnis zur Gruppe.</div><div class="ex"><b>Heute:</b> Ein Vertrag mit Stundenzahl und Leistungsbeschreibung statt „Hilfe, wenn es gebraucht wird“.</div><div class="q">„Hier hat das Phänomen der Begrenzung … die Objektivierung des ganzen Verhältnisses als sein Korrelat hervorgetrieben.“</div></div><div class="term"><h3>Dienstmädchen vs. Aufwartefrau</h3><div class="def">Simmels Beispiel: Das Dienstmädchen gehört gliedmäßig-organisch zum Haus. Die Aufwartefrau ist für begrenzte Leistungen und Stunden gemietet, ihr Verhältnis ist rein objektiv.</div><div class="ex"><b>Heute:</b> Au-pair, das in der Familie lebt, gegenüber einer Reinigungskraft, die über eine App gebucht wird.</div><div class="q">„… die Aufwartefrau dagegen ist für Leistungen gemietet, die nach Inhalt und Stundenzahl genau begrenzt sind.“</div></div><div class="term"><h3>Mittelalterliche Einung</h3><div class="def">Eine Vereinigung, die den ganzen Menschen beanspruchte und dafür mit ihm solidarisch war (z. B. Zunft, Gilde).</div><div class="ex"><b>Heute:</b> Heute noch am ehesten: Kloster, Familie oder sehr enge Gemeinschaften.</div><div class="q">„… von der mittelalterlichen Einung, die den ganzen Menschen beanspruchte und dafür ihrerseits mit ihm solidarisch war …“</div></div><div class="term"><h3>Moderne Vereinigung / Zweckverband</h3><div class="def">Eine Vereinigung, die ein begrenztes Leistungsquantum gegen ein begrenztes Gegenleistungsquantum tauscht. Im reinen Zweckverband zählt nur der gemeinsame Zweck.</div><div class="ex"><b>Heute:</b> Fitnessstudio-Abo, Automobilclub, Streaming-Abo.</div><div class="q">„… die … nur ein begrenztes Leistungsquantum des Teilnehmers mit einem begrenzten Gegenleistungsquantum erwidert.“</div></div><div class="term"><h3>Wergeld</h3><div class="def">Im Mittelalter ein Sühnegeld für eine Tötung, an die Familie des Opfers gezahlt. Manche Gilden zahlten mit, andere nur bei „sittlicher“ Tat.</div><div class="ex"><b>Heute:</b> Vergleichbar: Ein Verein übernimmt die Strafe für ein Mitglied, aber nur, wenn es nicht grob fahrlässig war.</div><div class="q">„… wenn ein Genosse einen Mann aus Notwehr oder gerechter Rache erschlägt, sollen die andern zum Wergeld beisteuern.“</div></div><div class="term"><h3>Tertiarier</h3><div class="def">Laien, die sich einem Orden (Franziskus) anschließen, ohne Mönche zu werden. Für Simmel widerspricht diese genaue Abwägung von Drinnen und Draußen der Absolutheit des Religiösen.</div><div class="ex"><b>Heute:</b> Ein „Light-Mitglied“ einer Glaubensgemeinschaft.</div><div class="q">„Diese sorgfältige Abwägung des Drinnen und Draußen scheint mir mit der Absolutheit des religiösen Wesens denn doch nicht zusammenzugehen.“</div></div><div class="term"><h3>Gemeindewiese / Reich Gottes</h3><div class="def">Beispiele für Güter, bei denen sich die Beteiligten nicht gegenseitig begrenzen müssen: Jeder kann nutzen, ohne dem Anderen etwas wegzunehmen.</div><div class="ex"><b>Heute:</b> Wikipedia oder ein Open-Source-Programm: Deine Nutzung nimmt niemandem etwas weg.</div><div class="q">„… das Reich Gottes, an dem jeder teilhaben und es ganz besitzen kann, ohne den Besitz des Andern dadurch zu verkürzen.“</div></div></div></section>
+<section class="nj" id="nj-karten"><h2>Karteikarten</h2><p class="mute">Tippe auf eine Frage, um die Antwort aufzudecken.</p><details><summary>Was meint Simmel mit „Jede Grenze ist ein seelisches, näher: ein soziologisches Geschehen“?</summary>Grenzen entstehen zuerst zwischen Menschen, durch ihre Wechselwirkung. Die Linie im Raum ist nur die sichtbare Form eines sozialen Vorgangs.</details><details><summary>Wann wird eine Grenze laut Simmel nötig?</summary>Wenn die Interessen zweier Elemente demselben Objekt gelten. Nur eine Grenzlinie zwischen ihren Sphären macht Koexistenz möglich.</details><details><summary>Rechtsgrenze vs. Machtgrenze?</summary>Rechtsgrenze: Ende des Streits, weil festgelegt. Machtgrenze: vielleicht der Anfang des Streits, weil sie nur auf Kräften beruht.</details><details><summary>Warum wissen wir über andere mehr, als sie uns zeigen?</summary>Wir ergänzen die gezeigten Bruchstücke durch Schlüsse, Deutungen und Interpolationen zu einem ganzen Menschen. Ohne das könnten wir nicht mit ihm „rechnen“.</details><details><summary>Welche zwei Rechte stehen sich im Persönlichkeitsbeispiel gegenüber?</summary>Das soziale Recht auf Eindringen in den Anderen und sein Recht auf Diskretion (Privateigentum am seelischen Sein).</details><details><summary>Wovon hängt ab, wo die Grenze der psychologischen Indiskretion liegt?</summary>Von der Struktur des gesellschaftlichen Lebens: undifferenzierte vs. individualisierte Zeiten, und von der Art der Beziehung (Kaufleute, Eltern–Kinder, Diplomaten, Kriegskameraden).</details><details><summary>Was bewirkt Verräumlichung einer Grenze?</summary>Klarheit und Sicherheit, Festigkeit und Anschaulichkeit. Aber oft auch Erstarrung.</details><details><summary>Was bedeutet „status nascendi“?</summary>Zustand des Entstehens. So bleibt eine Grenze, solange sie nicht räumlich fixiert ist.</details><details><summary>Warum erwähnt Simmel im Raum-Kapitel ein Beispiel ohne Raumbezug?</summary>Als Kontrast: An der unsicheren Grenze zwischen Persönlichkeiten zeigt er, wie viel fester Grenzen durch Verräumlichung werden.</details><details><summary>Welche drei Grenzen entstehen durch unterschiedliche Teilhabe?</summary>1) zwischen Teilgenosse und Gesamtheit, 2) innerhalb der Gruppe (Reichweite von Rechten und Pflichten), 3) innerhalb des Individuums (Teil, der dazugehört, und Teil, der draußen bleibt).</details><details><summary>Was ist die „Tragik“ der Teilzugehörigkeit?</summary>Die Gruppe rechnet jemanden nur teilweise zu, er fühlt sich aber ganz zugehörig.</details><details><summary>Warum sind die Rechte und Pflichten des Teilgenossen genauer fixiert?</summary>Der Vollgenosse teilt das ganze Schicksal der Gruppe, das man nicht vorab festlegen kann. Der Teilgenosse ist nur mit bestimmten, angebbaren Seiten verbunden.</details><details><summary>Intensität oder Extensität: Worin unterscheidet sich der Teilgenosse?</summary>In der Extensität (Umfang der Beziehung), nicht in der Intensität (Stärke).</details><details><summary>Was folgt aus genauer Begrenzung der Teilhabe?</summary>Objektivierung: Das Verhältnis wird sachlicher und unpersönlicher.</details><details><summary>Dienstmädchen vs. Aufwartefrau: Was zeigt das Beispiel?</summary>Dienstmädchen: organisch zum Haus gehörig, teilt Stimmung und Schicksal. Aufwartefrau: nach Inhalt und Stunden begrenzt, rein objektives Verhältnis.</details><details><summary>Was ist Simmels „größtes Beispiel“ für Begrenzung und Objektivierung?</summary>Der Wandel von der mittelalterlichen Einung (beansprucht den ganzen Menschen) zur modernen Vereinigung (begrenzte Leistung gegen begrenzte Gegenleistung).</details><details><summary>Was zeigt die angelsächsische Gilde mit dem Wergeld?</summary>Eine Grenze zwischen Gesamtheit und Individuum: Das Handeln reicht nur in die Gruppe hinein, soweit es sittlich ist (Notwehr, gerechte Rache).</details><details><summary>Was machten andere Gilden anders?</summary>Keine Grenze: „let all bear it“. Eine dänische Gilde half einem Mörder sogar zur Flucht.</details><details><summary>Warum kritisiert Simmel die Tertiarier?</summary>Die genaue Abwägung von Drinnen und Draußen widerspricht der Absolutheit des Religiösen, das kein Mehr oder Weniger kennt.</details><details><summary>Was zeigen Gemeindewiese und Reich Gottes?</summary>Bei manchen Inhalten müssen sich die Beteiligten nicht gegenseitig begrenzen: Jeder kann teilhaben, ohne dem Anderen etwas wegzunehmen.</details><details><summary>Wann und wo erschien der Text?</summary>1908 in Simmels „Soziologie. Untersuchungen über die Formen der Vergesellschaftung“, Kap. IX (Raum), Exkurs S. 467–470.</details><details><summary>Wozu dient der Text im Kurs?</summary>Als Beispiel für Theorien als Werkzeuge: abstrakte Begriffe, mit denen man Alltagsbeobachtungen ordnen und theoretisieren kann.</details></section>
+<section class="nj" id="nj-quiz"><h2>Quiz</h2><p class="mute">Überlege zuerst, dann tippe auf „Lösung“.</p><details><summary>1. Was ist für Simmel eine Grenze in erster Linie?<div class="qopt" style="font-weight:400">A) Eine räumliche Tatsache mit sozialen Folgen</div><div class="qopt" style="font-weight:400">B) Ein seelisches, näher ein soziologisches Geschehen</div><div class="qopt" style="font-weight:400">C) Eine juristische Festlegung des Staates</div><div class="qopt" style="font-weight:400">D) Eine natürliche Gegebenheit wie Flüsse oder Berge</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Ein seelisches, näher ein soziologisches Geschehen</b><br>„Jede Grenze ist ein seelisches, näher: ein soziologisches Geschehen.“ Der Raum gibt ihr nur eine feste Form.</details><details><summary>2. Wann wird laut Simmel eine Grenze zwischen zwei Elementen nötig?<div class="qopt" style="font-weight:400">A) Wenn sie sich nicht kennen</div><div class="qopt" style="font-weight:400">B) Wenn ihre Interessen demselben Objekt gelten</div><div class="qopt" style="font-weight:400">C) Wenn sie verschiedenen Staaten angehören</div><div class="qopt" style="font-weight:400">D) Wenn einer mächtiger ist als der andere</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Wenn ihre Interessen demselben Objekt gelten</b><br>Wo zwei Interessen dasselbe Objekt betreffen, hängt ihre Koexistenz an einer Grenzlinie zwischen ihren Sphären.</details><details><summary>3. Was unterscheidet die Rechtsgrenze von der Machtgrenze?<div class="qopt" style="font-weight:400">A) Die Rechtsgrenze ist das Ende des Streites, die Machtgrenze vielleicht sein Anfang</div><div class="qopt" style="font-weight:400">B) Die Rechtsgrenze ist räumlich, die Machtgrenze seelisch</div><div class="qopt" style="font-weight:400">C) Die Machtgrenze ist stabiler als die Rechtsgrenze</div><div class="qopt" style="font-weight:400">D) Es gibt keinen Unterschied</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: A) Die Rechtsgrenze ist das Ende des Streites, die Machtgrenze vielleicht sein Anfang</b><br>Genau so formuliert es Simmel auf S. 467 f.</details><details><summary>4. Was bewirkt die Verräumlichung einer Grenze?<div class="qopt" style="font-weight:400">A) Sie macht die Grenze unsichtbar</div><div class="qopt" style="font-weight:400">B) Sie bringt Klarheit und Sicherheit, oft aber auch Erstarrung</div><div class="qopt" style="font-weight:400">C) Sie hebt die Grenze auf</div><div class="qopt" style="font-weight:400">D) Sie macht die Grenze verhandelbarer</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Sie bringt Klarheit und Sicherheit, oft aber auch Erstarrung</b><br>Durch die „Investierung in einer Linie im Raum“ gewinnt das Verhältnis Klarheit und Sicherheit, „freilich oft auch eine Erstarrung“.</details><details><summary>5. Was bedeutet „status nascendi“ im Text?<div class="qopt" style="font-weight:400">A) Die Grenze ist abgeschafft</div><div class="qopt" style="font-weight:400">B) Die Grenze ist im Entstehen und noch nicht fest</div><div class="qopt" style="font-weight:400">C) Die Grenze ist gesetzlich geregelt</div><div class="qopt" style="font-weight:400">D) Die Grenze ist geheim</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Die Grenze ist im Entstehen und noch nicht fest</b><br>Solange eine Grenze nicht räumlich gestaltet ist, verharrt sie „sozusagen im status nascendi“, im Zustand des Entstehens.</details><details><summary>6. Welches Recht steht dem „sozialen Recht auf Eindringen in den Andern“ gegenüber?<div class="qopt" style="font-weight:400">A) Das Recht auf Eigentum an Grund und Boden</div><div class="qopt" style="font-weight:400">B) Das Recht auf Diskretion</div><div class="qopt" style="font-weight:400">C) Das Recht auf Versammlung</div><div class="qopt" style="font-weight:400">D) Das Recht auf Mitgliedschaft</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Das Recht auf Diskretion</b><br>Dem Recht auf Eindringen steht das „Privateigentum an seinem seelischen Sein, sein Recht auf Diskretion“ gegenüber.</details><details><summary>7. Worin unterscheidet sich der Teilgenosse vom Vollgenossen laut Simmel?<div class="qopt" style="font-weight:400">A) In der Intensität: Er ist weniger engagiert</div><div class="qopt" style="font-weight:400">B) In der Extensität: Seine Beziehung umfasst nur bestimmte Seiten der Gruppe</div><div class="qopt" style="font-weight:400">C) Er hat gar keine Rechte</div><div class="qopt" style="font-weight:400">D) Er gehört der Gruppe nicht an</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) In der Extensität: Seine Beziehung umfasst nur bestimmte Seiten der Gruppe</b><br>„… nicht ein Unterschied der Intensität, sondern der Extensität.“</details><details><summary>8. Wessen Rechte und Pflichten sind laut Simmel genauer festgelegt?<div class="qopt" style="font-weight:400">A) Die des Vollgenossen</div><div class="qopt" style="font-weight:400">B) Die des Teilgenossen</div><div class="qopt" style="font-weight:400">C) Bei beiden gleich</div><div class="qopt" style="font-weight:400">D) Bei keinem von beiden</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Die des Teilgenossen</b><br>Der Vollgenosse teilt das ganze Schicksal der Gruppe, das man nicht vorab festlegen kann. Beim Teilgenossen sind Rechte und Pflichten genauer fixiert.</details><details><summary>9. Was nennt Simmel die mögliche „Tragik“ der Teilzugehörigkeit?<div class="qopt" style="font-weight:400">A) Dass der Teilgenosse mehr zahlen muss</div><div class="qopt" style="font-weight:400">B) Dass die Gruppe ihn nur teilweise zurechnet, er sich aber ganz zugehörig fühlt</div><div class="qopt" style="font-weight:400">C) Dass er aus der Gruppe ausgeschlossen wird</div><div class="qopt" style="font-weight:400">D) Dass er keine Freunde in der Gruppe hat</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Dass die Gruppe ihn nur teilweise zurechnet, er sich aber ganz zugehörig fühlt</b><br>Die äußere Begrenzung durch die Gruppe hat in ihm keine Entsprechung: Er fühlt sich ganz dahin gehörig.</details><details><summary>10. Was zeigt das Beispiel Dienstmädchen vs. Aufwartefrau?<div class="qopt" style="font-weight:400">A) Dass Hausarbeit früher schlechter bezahlt war</div><div class="qopt" style="font-weight:400">B) Dass genau begrenzte Teilhabe zu einem objektiven Verhältnis führt</div><div class="qopt" style="font-weight:400">C) Dass das Dienstmädchen weniger zum Haus gehört</div><div class="qopt" style="font-weight:400">D) Dass Verträge Beziehungen persönlicher machen</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Dass genau begrenzte Teilhabe zu einem objektiven Verhältnis führt</b><br>Die Aufwartefrau ist für begrenzte Leistungen und Stunden gemietet. Ihr Verhältnis zum Haus ist daher „durchaus exakt“ und objektiv.</details><details><summary>11. Welchen Wandel nennt Simmel „das größte Beispiel“?<div class="qopt" style="font-weight:400">A) Von der Stadt zum Land</div><div class="qopt" style="font-weight:400">B) Von der mittelalterlichen Einung zur modernen, begrenzten Vereinigung</div><div class="qopt" style="font-weight:400">C) Vom Kaiserreich zur Republik</div><div class="qopt" style="font-weight:400">D) Von der Großfamilie zur Kleinfamilie</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Von der mittelalterlichen Einung zur modernen, begrenzten Vereinigung</b><br>Die Einung beanspruchte den ganzen Menschen, die moderne Vereinigung tauscht begrenzte Leistung gegen begrenzte Gegenleistung.</details><details><summary>12. Was regelte die aristokratische angelsächsische Gilde des 11. Jahrhunderts?<div class="qopt" style="font-weight:400">A) Alle zahlen immer für jedes Vergehen eines Mitglieds</div><div class="qopt" style="font-weight:400">B) Die Gilde zahlt mit am Wergeld nur bei Notwehr oder gerechter Rache</div><div class="qopt" style="font-weight:400">C) Mitglieder durften niemals kämpfen</div><div class="qopt" style="font-weight:400">D) Mördern wurde zur Flucht verholfen</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Die Gilde zahlt mit am Wergeld nur bei Notwehr oder gerechter Rache</b><br>Das Handeln des Einzelnen reicht nur so weit in die Gilde hinein, wie es sittlich ist. Die Fluchthilfe war die Regel einer dänischen Gilde.</details><details><summary>13. Warum passt für Simmel die Teilhabe der Tertiarier nicht recht?<div class="qopt" style="font-weight:400">A) Weil sie zu teuer war</div><div class="qopt" style="font-weight:400">B) Weil die Absolutheit des Religiösen kein Mehr oder Weniger zulässt</div><div class="qopt" style="font-weight:400">C) Weil Laien nicht beten durften</div><div class="qopt" style="font-weight:400">D) Weil der Orden zu klein war</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Weil die Absolutheit des Religiösen kein Mehr oder Weniger zulässt</b><br>Die „sorgfältige Abwägung des Drinnen und Draußen“ widerspricht dem Inhalt der Gemeinschaft, der jedes Mehr oder Weniger ablehnt.</details><details><summary>14. Was haben Gemeindewiese und Reich Gottes gemeinsam?<div class="qopt" style="font-weight:400">A) Beide gehören dem Staat</div><div class="qopt" style="font-weight:400">B) Beide zwingen die Beteiligten nicht zur gegenseitigen Begrenzung</div><div class="qopt" style="font-weight:400">C) Beide sind räumlich genau begrenzt</div><div class="qopt" style="font-weight:400">D) Beide sind nur für Vollgenossen zugänglich</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Beide zwingen die Beteiligten nicht zur gegenseitigen Begrenzung</b><br>Bei diesen Inhalten kann jeder teilhaben, ohne den Anteil des Anderen zu verkürzen.</details><details><summary>15. In welchem Werk und Jahr erschien der Exkurs?<div class="qopt" style="font-weight:400">A) „Philosophie des Geldes“, 1900</div><div class="qopt" style="font-weight:400">B) „Soziologie. Untersuchungen über die Formen der Vergesellschaftung“, 1908</div><div class="qopt" style="font-weight:400">C) „Die Großstädte und das Geistesleben“, 1903</div><div class="qopt" style="font-weight:400">D) „Wirtschaft und Gesellschaft“, 1922</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) „Soziologie. Untersuchungen über die Formen der Vergesellschaftung“, 1908</b><br>Simmel, Soziologie, 1908, Kap. IX, S. 467–470. „Wirtschaft und Gesellschaft“ ist von Max Weber.</details><details><summary>16. Wie hängt die Lage der Grenze zwischen Persönlichkeitssphären mit der Gesellschaft zusammen?<div class="qopt" style="font-weight:400">A) Gar nicht, sie ist überall gleich</div><div class="qopt" style="font-weight:400">B) Sie steht in engster Wechselwirkung mit der Struktur des gesellschaftlichen Lebens</div><div class="qopt" style="font-weight:400">C) Sie wird nur vom Staat bestimmt</div><div class="qopt" style="font-weight:400">D) Sie hängt nur vom Charakter des Einzelnen ab</div><span class="small" style="color:var(--red)">Lösung zeigen</span></summary><b>Richtig: B) Sie steht in engster Wechselwirkung mit der Struktur des gesellschaftlichen Lebens</b><br>Simmel: Sie liegt anders in undifferenzierten als in individualisierten Zeiten, anders unter Kaufleuten als zwischen Eltern und Kindern.</details></section>
+<section class="nj" id="nj-alltag"><h2>Simmel im Alltag</h2><div class="task"><p><b>Arbeitsaufgabe zur 2. Sitzung:</b> Beobachte, ob du Beispiele für Simmels abstrakte Begriffe in deinem Alltag entdeckst, und beschreibe sie. In der Sitzung wird gefragt: Welche Beispiele hast du beobachtet? Was ist seit 1908 anders, was gleich geblieben? Wie kannst du deine Beobachtungen mit Simmels Begriffen theoretisieren?</p></div><div class="cons"><div class="con"><h3>Grenze / Begrenzung</h3><p class="small"><b>Bei Simmel:</b> Grenzlinie zwischen Sphären, z. B. bei Grundbesitz. Rechts- oder Machtgrenze.</p><b class="small">Beispiele von heute</b><ul><li>Fächer im WG-Kühlschrank mit Namensschild</li><li>Handtuch auf der Liege im Freibad</li><li>Ein Rucksack auf dem Nachbarsitz im Zug als „besetzt“</li></ul><div class="cmp"><div><b>Was ist anders als 1908?</b>Viele Grenzen sind heute klein, kurzlebig und werden mit Gegenständen markiert, nicht mit Zäunen.</div><div><b>Was ist gleich geblieben?</b>Die Grenze trennt immer noch Ansprüche auf dasselbe Objekt (Platz, Essen, Zeit).</div></div></div><div class="con"><h3>Persönlichkeitssphäre und Diskretion</h3><p class="small"><b>Bei Simmel:</b> Wie viel darf ich über einen Menschen erschließen? Unterschiedlich bei Kaufleuten, Eltern und Kindern, Diplomaten.</p><b class="small">Beispiele von heute</b><ul><li>Vor dem ersten Date das Instagram-Profil durchscrollen</li><li>„Gelesen“-Häkchen und Online-Status im Messenger</li><li>Freunde schauen dir über die Schulter aufs Handy</li></ul><div class="cmp"><div><b>Was ist anders als 1908?</b>Digitale Spuren machen das „Eindringen“ viel leichter. Man braucht keine Deutung mehr, sondern scrollt einfach.</div><div><b>Was ist gleich geblieben?</b>Die Linie zwischen normalem Interesse und Indiskretion ist weiter prekär und wird ständig verhandelt.</div></div></div><div class="con"><h3>Grenzerweiterung</h3><p class="small"><b>Bei Simmel:</b> Psychologische Grenzerweiterung: in die Sphäre des Anderen vordringen.</p><b class="small">Beispiele von heute</b><ul><li>Eltern mit Standortfreigabe aufs Handy ihrer Kinder</li><li>Arbeitgeber, die Bewerber:innen googeln</li><li>Nachbarn, die per Videotürklingel sehen, wer kommt</li></ul><div class="cmp"><div><b>Was ist anders als 1908?</b>Technik verschiebt Grenzen, ohne dass jemand fragen muss. Oft passiert es still.</div><div><b>Was ist gleich geblieben?</b>Wo die Grenze liegt, hängt wie bei Simmel von der Art der Beziehung ab (Eltern–Kind anders als Chef–Mitarbeiter).</div></div></div><div class="con"><h3>Verräumlichung</h3><p class="small"><b>Bei Simmel:</b> Eine soziale Grenze wird zur Linie im Raum: klar und sicher, aber starr.</p><b class="small">Beispiele von heute</b><ul><li>Abstandslinie vor dem Bankschalter oder der Apotheke</li><li>Ruhezone in der Bibliothek, Raucherbereich am Bahnhof</li><li>Kopfhörer im Zug als Signal „nicht ansprechen“</li><li>Erste Reihe im Hörsaal: Wer sitzt da, wer nie?</li></ul><div class="cmp"><div><b>Was ist anders als 1908?</b>Grenzen werden oft nur noch angedeutet (Bodenmarkierung, Kopfhörer) statt gemauert. Gleichzeitig entstehen digitale „Räume“ wie private Gruppenchats.</div><div><b>Was ist gleich geblieben?</b>Eine sichtbare Markierung macht klar, wer wohin gehört, und lässt sich schwer verschieben, auch wenn sie sinnlos geworden ist.</div></div></div><div class="con"><h3>Teilhabe / Partizipation</h3><p class="small"><b>Bei Simmel:</b> Voll-, Halb- und Viertelsgenossen in Genossenschaften und Gilden.</p><b class="small">Beispiele von heute</b><ul><li>Ordentliche Studierende gegenüber Gasthörer:innen oder Erasmus-Studierenden</li><li>Mitglied vs. Fördermitglied im Sportverein</li><li>Admin, Mitglied und stummer Mitleser in einer WhatsApp-Gruppe</li><li>Rollen auf einem Discord-Server</li></ul><div class="cmp"><div><b>Was ist anders als 1908?</b>Teilhabe ist heute oft per Klick und in vielen feinen Stufen geregelt (Rollen, Rechte, Abo-Stufen).</div><div><b>Was ist gleich geblieben?</b>Wer nur teilweise dazugehört, hat genauer festgelegte Rechte und Pflichten.</div></div></div><div class="con"><h3>Tragik der Teilzugehörigkeit</h3><p class="small"><b>Bei Simmel:</b> Die Gruppe rechnet jemanden nur teilweise zu, er fühlt sich aber ganz zugehörig.</p><b class="small">Beispiele von heute</b><ul><li>Praktikant:in fühlt sich als Teil des Teams, ist aber nicht beim Team-Ausflug eingeladen</li><li>Neue:r Mitbewohner:in „auf Probe“</li><li>Leiharbeiter:in neben der Stammbelegschaft</li></ul><div class="cmp"><div><b>Was ist anders als 1908?</b>Befristete und projektbezogene Arbeit ist viel häufiger als 1908.</div><div><b>Was ist gleich geblieben?</b>Das Gefühl, „nur halb dazuzugehören“, ist dasselbe geblieben.</div></div></div><div class="con"><h3>Objektivierung durch Begrenzung</h3><p class="small"><b>Bei Simmel:</b> Dienstmädchen (organisch) vs. Aufwartefrau (stundenweise, objektiv). Einung vs. moderne Vereinigung.</p><b class="small">Beispiele von heute</b><ul><li>Au-pair in der Familie vs. Reinigungskraft über eine App gebucht</li><li>Fitnessstudio-Abo: Beitrag gegen Gerätenutzung, sonst nichts</li><li>Essenslieferung durch Gig-Worker, die man nie wieder sieht</li></ul><div class="cmp"><div><b>Was ist anders als 1908?</b>Plattformen treiben die Begrenzung auf die Spitze: Leistung nach Minuten, Bewertung mit Sternen.</div><div><b>Was ist gleich geblieben?</b>Je genauer festgelegt ist, was jemand leistet, desto sachlicher und unpersönlicher wird die Beziehung.</div></div></div><div class="con"><h3>Gemeinschaft und Inhalt</h3><p class="small"><b>Bei Simmel:</b> Bei manchen Inhalten (Religion) wirkt Begrenzung widersprüchlich. Bei manchen Gütern (Gemeindewiese, Reich Gottes) muss niemand begrenzt werden.</p><b class="small">Beispiele von heute</b><ul><li>Wikipedia oder Open-Source-Software: Nutzung nimmt niemandem etwas weg</li><li>Freundschaft „nur fürs Lernen“ wirkt seltsam, weil Freundschaft ganz gemeint ist</li><li>Öffentlicher Park vs. Parkplatz mit begrenzten Stellplätzen</li></ul><div class="cmp"><div><b>Was ist anders als 1908?</b>Digitale Güter sind oft wie die Gemeindewiese: unbegrenzt teilbar.</div><div><b>Was ist gleich geblieben?</b>Ob Begrenzung passt, hängt vom Inhalt der Beziehung ab.</div></div></div></div></section>
+</div></div></div>
+<!-- START -->
+<section class="view" id="v-start">
+  <div class="hero band"><div class="wrap">
+    <div>
+      <div class="kicker">Modul 2 · Soziologische Theorie</div>
+      <h1>Simmel: Die Grenze ist ein soziales Geschehen</h1>
+      <p>Georg Simmels „Exkurs über die soziale Begrenzung“ (1908) kompakt erklärt. Mit Begriffen, Karteikarten, Quiz und Alltagsbeispielen für deine Arbeitsaufgabe zur 2. Sitzung.</p>
+    </div>
+    <svg viewBox="0 0 520 340" role="img" aria-label="Zeichnung: zwei Sphären, getrennt durch eine rote Grenzlinie, und eine Gruppe mit Voll- und Teilgenossen">
+      <rect width="520" height="340" fill="#141414"/>
+      <circle cx="170" cy="160" r="118" fill="#2a2a2a"/>
+      <circle cx="350" cy="160" r="118" fill="#232323"/>
+      <path d="M260 30 C 250 110, 272 210, 258 300" stroke="#e4002b" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <text x="110" y="120" fill="#f4f4f4" font-family="Archivo" font-weight="700" font-size="20">Sphäre A</text>
+      <text x="325" y="120" fill="#f4f4f4" font-family="Archivo" font-weight="700" font-size="20">Sphäre B</text>
+      <text x="270" y="44" fill="#ff6b7c" font-family="Archivo" font-weight="700" font-size="17">Grenzlinie</text>
+      <circle cx="140" cy="190" r="13" fill="#f4f4f4"/><circle cx="185" cy="215" r="13" fill="#f4f4f4"/><circle cx="120" cy="235" r="13" fill="#f4f4f4"/>
+      <text x="96" y="272" fill="#bdbdbd" font-family="Archivo" font-size="15">Vollgenossen</text>
+      <circle cx="288" cy="88" r="13" fill="none" stroke="#f4f4f4" stroke-width="3" stroke-dasharray="5 4"/>
+      <text x="306" y="93" fill="#bdbdbd" font-family="Archivo" font-size="15">Teilgenosse</text>
+      <path d="M232 250 l 52 0" stroke="#f4f4f4" stroke-width="2" marker-end="url(#ar)"/>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#f4f4f4"/></marker></defs>
+      <text x="300" y="232" fill="#bdbdbd" font-family="Archivo" font-size="15">Grenzerweiterung</text>
+      <text x="300" y="252" fill="#bdbdbd" font-family="Archivo" font-size="15">ins Fremde</text>
+    </svg>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Dein Fortschritt</h2>
+    <div class="stats" id="stats"></div>
+    <div class="go">
+      <a href="#simmel-text">Zusammenfassung lesen<span>8 Abschnitte, ca. 12 Minuten</span></a>
+      <a href="#simmel-karten">Karteikarten üben<span id="goCards">„Kann ich“ oder „Nochmal“</span></a>
+      <a href="#simmel-quiz">Quiz starten<span>Multiple Choice mit Erklärungen</span></a>
+      <a href="#simmel-alltag">Arbeitsaufgabe vorbereiten<span>Alltagsbeispiele sammeln</span></a>
+    </div>
+  </div></div>
+
+  <div class="band" style="background:var(--grey)"><div class="wrap">
+    <h2>Alle Module</h2>
+    <p class="mute read">Das Simmel-Modul ist der Testlauf. Die anderen Module kommen dazu, sobald dir dieses gefällt.</p>
+    <div class="mods" id="mods"></div>
+  </div></div>
+</section>
+
+<!-- TEXT -->
+<section class="view" id="v-text"><div class="band"><div class="wrap read">
+  <h1>Zusammenfassung</h1>
+  <p class="mute">Georg Simmel: <i>Soziologie. Untersuchungen über die Formen der Vergesellschaftung</i>, Berlin 1908, Kap. IX, „Exkurs über die soziale Begrenzung“, S. 467–470. Hake jeden Abschnitt ab, wenn du ihn verstanden hast.</p>
+  <div class="memo"><b>In einem Satz:</b> Grenzen sind nicht zuerst Linien im Raum, sondern soziale Vorgänge zwischen Menschen und Gruppen. Wenn sie sich im Raum festmachen, werden sie klar und sicher, aber auch starr. Und wer eine genau begrenzte Teilhabe an einer Gruppe hat, steht in einer sachlicheren, „objektiveren“ Beziehung zu ihr als jemand, der ganz dazugehört.</div>
+  <div class="secnav" id="secnav"></div>
+  <div id="secs"></div>
+</div></div></section>
+
+<!-- GLOSSAR -->
+<section class="view" id="v-begriffe"><div class="band"><div class="wrap">
+  <h1>Begriffe</h1>
+  <p class="mute read">Alle Fachbegriffe aus dem Text, mit Erklärung, Textstelle und einem Beispiel von heute.</p>
+  <label for="q" class="small mute">Begriff suchen</label>
+  <input id="q" class="search" type="search" placeholder="z. B. Verräumlichung, Teilhabe, Diskretion" autocomplete="off">
+  <p class="cnt" id="glcnt"></p>
+  <div class="gl" id="gl"></div>
+</div></div></section>
+
+<!-- KARTEN -->
+<section class="view" id="v-karten"><div class="band"><div class="wrap read">
+  <h1>Karteikarten</h1>
+  <div class="tools" role="group" aria-label="Stapel wählen">
+    <button class="pill" data-deck="all" id="dk-all">Alle</button>
+    <button class="pill" data-deck="new" id="dk-new">Noch offen</button>
+    <button class="pill" data-deck="again" id="dk-again">Nochmal</button>
+  </div>
+  <div class="deckbar" id="deckbar"></div>
+  <p class="cnt" id="cardcnt"></p>
+  <div id="cardarea"></div>
+  <p class="small mute" style="margin-top:16px">Tippe auf die Karte, um sie umzudrehen. Grün = kann ich, rot = nochmal.</p>
+  <button class="act alt" id="resetCards" style="margin-top:6px">Kartenfortschritt zurücksetzen</button>
+</div></div></section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz"><div class="band"><div class="wrap read">
+  <h1>Quiz</h1>
+  <p class="mute">Multiple Choice, eine Antwort ist richtig. Nach jeder Antwort siehst du die Erklärung.</p>
+  <div id="quiz"></div>
+</div></div></section>
+
+<!-- ALLTAG -->
+<section class="view" id="v-alltag"><div class="band"><div class="wrap">
+  <h1>Simmel im Alltag</h1>
+  <div class="task read">
+    <p><b>Arbeitsaufgabe zur 2. Sitzung:</b> Beobachte, ob du Beispiele für Simmels abstrakte Begriffe in deinem Alltag entdeckst, und beschreibe sie.</p>
+    <p>In der Sitzung wird gefragt: Welche Beispiele hast du beobachtet? Wie weichen sie von Simmels Beispielen ab, was ist seit 1908 anders, was ist gleich geblieben? Wie kannst du deine Beobachtungen mit Simmels Begriffen theoretisieren?</p>
+  </div>
+  <p class="mute read" style="margin-top:16px">Zu jedem Begriff: Simmels eigenes Beispiel, Ideen von heute und ein Feld für deine eigene Beobachtung. Deine Notizen bleiben in diesem Browser gespeichert.</p>
+  <div class="cons" id="cons"></div>
+  <div class="band" style="padding-inline:0">
+    <h2>Deine Notizen gesammelt</h2>
+    <p class="mute read">Kopiert alle deine Beobachtungen als Text, z. B. für ein Word-Dokument oder deine Notizen-App.</p>
+    <button class="act" id="copyNotes">Alle Notizen kopieren</button> <span class="saved" id="copyMsg"></span>
+  </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">Inhalte basieren auf dem Lektüretext der Lehrveranstaltung (Simmel 1908, S. 467–470). Dein Fortschritt wird nur in diesem Browser gespeichert, nicht in der Cloud.</div></footer>
+
+<nav class="tabs" aria-label="Bereiche">
+  <a href="#start" data-v="start">Start</a>
+  <a href="#simmel-text" data-v="text">Text</a>
+  <a href="#simmel-begriffe" data-v="begriffe">Begriffe</a>
+  <a href="#simmel-karten" data-v="karten">Karten</a>
+  <a href="#simmel-quiz" data-v="quiz">Quiz</a>
+  <a href="#simmel-alltag" data-v="alltag">Alltag</a>
+</nav>
+
+<script>
+{
+/* ---------- DATEN ---------- */
+const MODULES=[
+ {id:'allg',t:'Allgemeine Soziologie',d:'1. Sitzung: Was ist Soziologie, Grundbegriffe',on:false},
+ {id:'simmel',t:'Simmel: Soziale Begrenzung',d:'Theorie als Werkzeug, Grenze, Verräumlichung, Teilhabe',on:true},
+ {id:'ungl',t:'Sozialstruktur & Ungleichheit',d:'Teil I und II',on:false},
+ {id:'meth',t:'Methoden',d:'Teil 1 und 2: Forschungsprozess, Erhebung',on:false},
+ {id:'stat',t:'Statistik',d:'Der Weg zur Datenanalyse',on:false},
+ {id:'steop',t:'STEOP allgemein',d:'Folien, Prüfungsorganisation',on:false}
+];
+
+const SECS=[
+{id:'kontext',t:'Worum geht es? Text und Kontext',h:`
+<p>Georg Simmel (1858–1918) gilt als einer der Gründerväter der deutschsprachigen Soziologie. Er versteht Gesellschaft nicht als festes Ding, sondern als <b>Wechselwirkung</b> zwischen Menschen. Die Soziologie soll die <b>Formen der Vergesellschaftung</b> untersuchen: wiederkehrende Muster wie Über- und Unterordnung, Konkurrenz, Geheimnis oder eben die <b>Grenze</b>, unabhängig davon, mit welchem Inhalt (Wirtschaft, Religion, Familie) sie gefüllt sind.</p>
+<p>Der Text ist ein kurzer Exkurs aus dem Kapitel „Der Raum und die räumlichen Ordnungen der Gesellschaft“. Im Kurs dient er als Beispiel dafür, wie <b>Theorien als Werkzeuge</b> funktionieren: Simmels abstrakte Begriffe sollen helfen, Alltagsbeobachtungen zu ordnen und zu deuten.</p>
+<blockquote>„Die Grenze ist nicht eine räumliche Tatsache mit soziologischen Wirkungen, sondern eine soziologische Tatsache, die sich räumlich formt.“<cite>Simmel 1908, aus demselben Raum-Kapitel (nicht im Auszug, aber der bekannteste Satz dazu)</cite></blockquote>`},
+{id:'grenze',t:'Die Grenze macht Koexistenz möglich',h:`
+<p>Simmel beginnt allgemein: In fast allen Beziehungen zwischen Individuen und Gruppen wird die <b>Grenze</b> wichtig. Wo die Interessen zweier „Elemente“ demselben Objekt gelten, können sie nur nebeneinander bestehen (<b>Koexistenz</b>), wenn eine Grenzlinie ihre <b>Sphären</b> trennt.</p>
+<ul><li><b>Rechtsgrenze:</b> beendet den Streit, weil festgelegt ist, wem was zusteht.</li><li><b>Machtgrenze:</b> kann der Anfang eines Streits sein, weil sie nur so lange hält, wie die Kräfte verteilt sind.</li></ul>
+<blockquote>„… dass eine Grenzlinie innerhalb des Objekts ihre Sphären scheidet – sei diese nun als Rechtsgrenze das Ende des Streites oder als Machtgrenze vielleicht sein Anfang.“<cite>S. 467 f.</cite></blockquote>`},
+{id:'seele',t:'Grenzen zwischen Persönlichkeiten',h:`
+<p>Simmels erstes Beispiel hat mit Raum gar nichts zu tun: das Wissen über andere Menschen. Was uns jemand bewusst zeigt, sind nur <b>Bruchstücke</b>. Damit wir ihn verstehen und „mit ihm rechnen“ können, ergänzen wir diese Fragmente durch Schlüsse, Deutungen und Interpolationen. Das ist ein <b>soziales Recht auf Eindringen</b> in den Anderen.</p>
+<p>Dem steht sein <b>Recht auf Diskretion</b> gegenüber: sein „Privateigentum an seinem seelischen Sein“. Die Grenze zwischen erlaubter Konstruktion des Anderen und <b>psychologischer Indiskretion</b> ist <b>prekär</b>, also unsicher und umstritten.</p>
+<p>Wo diese Linie liegt, hängt von der <b>Struktur der Gesellschaft</b> ab:</p>
+<ul><li>In „primitiv-undifferenzierten“ Zeiten ist das Recht auf solche <b>Grenzerweiterungen</b> größer, das Interesse daran geringer. In individualisierten, komplizierten Verhältnissen ist es umgekehrt.</li><li>Bei Geschäftsverhandlungen liegt sie anders als zwischen Eltern und Kindern, bei Diplomaten anders als unter Kriegskameraden.</li></ul>`},
+{id:'raum',t:'Verräumlichung: Klarheit und Erstarrung',h:`
+<p>Warum steht dieses Beispiel in einem Raum-Kapitel? Simmel will den <b>Kontrast</b> zeigen: Grenzen zwischen Persönlichkeiten sind unsichtbar und unsicher. Wird eine Grenze dagegen <b>verräumlicht</b>, also in eine Linie im Raum „investiert“, bekommt sie eine „unvergleichliche Festigkeit und Anschaulichkeit“.</p>
+<blockquote>„Jede Grenze ist ein seelisches, näher: ein soziologisches Geschehen; aber durch dessen Investierung in einer Linie im Raum gewinnt das Gegenseitigkeitsverhältnis … eine Klarheit und Sicherheit – freilich oft auch eine Erstarrung …“<cite>S. 468</cite></blockquote>
+<div class="steps">
+<div><span class="b">Ohne Raum</span><small>bleibt die Grenze im <i>status nascendi</i>: im Entstehen, verhandelbar, unklar.</small></div>
+<div><span class="b r">Mit Raum</span><small>wird sie sichtbar, sicher, eindeutig, aber auch starr und schwer veränderbar.</small></div>
+</div>`},
+{id:'teilhabe',t:'Teilhabe: Voll- und Teilgenossen',h:`
+<p>Das zweite große „Begrenzungsproblem“: Mitglieder einer Gruppe (eines <b>Kollektivgebildes</b>) haben in unterschiedlichem Maß an ihr <b>teil</b>. Es gibt <b>Vollgenossen</b> und <b>Halb- oder Viertelsgenossen</b>. Das erzeugt drei Arten von Grenzen:</p>
+<ul><li>zwischen dem Teilgenossen und der Gesamtheit, zu der er trotzdem gehört,</li><li>innerhalb der Gruppe: Rechte und Pflichten reichen für manche weiter als für andere,</li><li>innerhalb des Individuums: zwischen dem Teil der Persönlichkeit, der dazugehört, und dem Teil, der draußen bleibt.</li></ul>
+<p><b>Tragik:</b> Die Gruppe rechnet jemandem nur teilweise zu, er selbst fühlt sich aber <b>ganz</b> zugehörig. Die äußere Grenze hat innen keine Entsprechung.</p>`},
+{id:'objektiv',t:'Genaue Grenzen machen Beziehungen objektiv',h:`
+<p>Die Rechte und Pflichten des <b>Teilgenossen</b> sind genauer festgelegt als die des Vollgenossen. Der Vollgenosse nimmt am <b>ganzen Schicksal</b> der Gruppe teil, was auf ihn zukommt, kann man vorher nicht festlegen. Der Teilgenosse hat eine Beziehung zu bestimmten, angebbaren Seiten der Gruppe.</p>
+<p>Wichtig: Das ist <b>kein Unterschied der Intensität</b> (schwächere Bindung), <b>sondern der Extensität</b> (geringerer Umfang). Und je genauer die Grenze, desto <b>objektiver</b> wird das Verhältnis.</p>
+<div class="steps">
+<div><span class="b">Dienstmädchen</span><small>gehört „organisch“ zum Haus, Aufgaben wechseln mit dem Hausleben, teilt Stimmung und Schicksal.</small></div>
+<div><span class="b r">Aufwartefrau</span><small>für genau begrenzte Leistungen und Stunden gemietet, rein sachliches Verhältnis aus Rechten und Pflichten.</small></div>
+</div>
+<p>Das „größte Beispiel“: der Wandel von der <b>mittelalterlichen Einung</b>, die den <b>ganzen Menschen</b> beanspruchte und dafür solidarisch mit ihm war, zur <b>modernen Vereinigung</b>, die ein begrenztes Leistungsquantum gegen ein begrenztes Gegenleistungsquantum tauscht. Begrenzung und <b>Objektivierung</b> gehören zusammen.</p>`},
+{id:'gilden',t:'Gilden: Wo endet die Solidarität?',h:`
+<p>Schon im Mittelalter gab es Zugehörigkeitsgrenzen. Simmel vergleicht Gilden:</p>
+<ul><li><b>Angelsächsische Gilde (11. Jh.):</b> Tötet ein Mitglied aus Notwehr oder gerechter Rache, zahlen alle mit am <b>Wergeld</b> (Sühnegeld). Tut er es aus Torheit oder Übermut, trägt er die Schuld allein. Das Handeln reicht nur in die Gruppe hinein, <b>soweit es sittlich ist</b>.</li><li><b>Andere Gilden:</b> keine Grenze, „let all bear it, let all share the same lot“.</li><li><b>Eine dänische Gilde</b> schreibt sogar vor, einem Mörder zur Flucht zu verhelfen.</li></ul>
+<p>Im ersten Fall gibt es also eine <b>Grenzlinie zwischen Gesamtheit und Individuum</b>, jenseits derer der Einzelne auf sich gestellt ist.</p>`},
+{id:'inhalt',t:'Der Inhalt entscheidet mit',h:`
+<p>Bei Begrenzungen ist der <b>Inhalt</b> wichtiger als bei anderen sozialen Formen. Manche Inhalte widersetzen sich einer genauen, quantitativen Aufteilung:</p>
+<ul><li><b>Tertiarier</b> (Franziskus): Laien schließen sich einem Orden an, ohne Mönche zu werden, mit bestimmten Übungen und Zahlungen, und erhalten dafür bestimmte religiöse Vorteile. Für Simmel passt diese „sorgfältige Abwägung des Drinnen und Draußen“ nicht zur <b>Absolutheit des Religiösen</b>.</li><li>Meist zwingt ein <b>begrenztes</b> gemeinsames Gut die Beteiligten, sich gegenseitig zu begrenzen. Bei manchen Gütern fällt das weg: auf der <b>Gemeindewiese</b> kann jeder so viel Vieh weiden lassen, wie er besitzt, und am <b>Reich Gottes</b> kann jeder ganz teilhaben, ohne anderen etwas wegzunehmen.</li></ul>
+<div class="memo"><b>Für die Prüfung merken:</b> Grenze = soziologisches Geschehen · Verräumlichung = Klarheit + Erstarrung · Teilhabe in Graden · Teilgenosse = Extensität, nicht Intensität · genaue Begrenzung = Objektivierung · Inhalt bestimmt, ob Begrenzung sinnvoll ist.</div>`}
+];
+
+const TERMS=[
+{t:'Grenze / Begrenzung',d:'Eine Linie, die die Sphären zweier Elemente (Personen, Gruppen) trennt, deren Interessen demselben Objekt gelten. Für Simmel zuerst ein soziales und seelisches Geschehen, erst danach eine Linie im Raum.',q:'„Jede Grenze ist ein seelisches, näher: ein soziologisches Geschehen.“',e:'Die Hecke zum Nachbarn, das eigene Fach im WG-Kühlschrank, „das ist mein Platz“ im Hörsaal.'},
+{t:'Sphäre',d:'Der Bereich, über den jemand verfügt oder in dem seine Interessen gelten. Grenzen scheiden Sphären voneinander.',q:'„… dass eine Grenzlinie innerhalb des Objekts ihre Sphären scheidet.“',e:'Dein Zimmer in der WG gegenüber Küche und Bad als gemeinsamer Sphäre.'},
+{t:'Koexistenz',d:'Das Nebeneinander-Bestehen zweier Elemente mit Interesse am selben Objekt. Sie wird erst durch eine Grenze möglich.',q:'„… hängt die Möglichkeit ihrer Koexistenz daran, dass eine Grenzlinie …“',e:'Zwei Teams teilen sich einen Trainingsplatz mit festen Hälften oder Zeiten.'},
+{t:'Rechtsgrenze',d:'Eine durch Recht festgelegte Grenze. Sie beendet den Streit, weil klar ist, was wem zusteht.',q:'„… als Rechtsgrenze das Ende des Streites …“',e:'Grundbuch und vermessene Grundstücksgrenze, Mietvertrag mit genau beschriebener Wohnung.'},
+{t:'Machtgrenze',d:'Eine Grenze, die nur auf Kräfteverhältnissen beruht. Sie kann der Anfang eines Streites sein.',q:'„… oder als Machtgrenze vielleicht sein Anfang.“',e:'Wer im Großraumbüro zuerst kommt, besetzt den besten Tisch, bis jemand protestiert.'},
+{t:'Persönlichkeitssphäre',d:'Der innere Bereich eines Menschen, über dessen Offenbarung nur er allein verfügt. Andere dürfen ihn nur bis zu einer gewissen Linie „decken“.',q:'„… die unverletzliche Sphäre dieses Andern …, über deren Offenbarung nur er ganz allein zu verfügen hat.“',e:'Was du in deinen Tagebuch-Notizen oder privaten Chats schreibst.'},
+{t:'Diskretion',d:'Das Recht, dass andere nicht in die eigenen Intimitäten eindringen, auch nicht durch Nachgrübeln und Kombinieren. Simmel nennt es „Privateigentum an seinem seelischen Sein“.',q:'„… sein Privateigentum an seinem seelischen Sein, sein Recht auf Diskretion.“',e:'Nicht nachfragen, warum jemand plötzlich nicht mehr zum Training kommt.'},
+{t:'Psychologische Indiskretion',d:'Das Eindringen in die Seele eines Anderen gegen seinen Willen. Die Grenze zur erlaubten „Konstruktion der fremden Seele“ ist prekär.',q:'„Wo aber liegt die Grenze zwischen der erlaubten, ja unerlässlichen Konstruktion der fremden Seele und dieser psychologischen Indiskretion?“',e:'Aus alten Instagram-Posts eines Dates seine Beziehungsgeschichte rekonstruieren.'},
+{t:'Soziales Recht auf Eindringen',d:'Damit Zusammenleben funktioniert, müssen wir mehr über andere wissen, als sie zeigen. Wir ergänzen Fragmente durch Schlüsse und Deutungen zu einem „ganzen Menschen“.',q:'„Diesem zweifellosen sozialen Rechte auf Eindringen in den Andern, mag er es wollen oder nicht …“',e:'Aus Tonfall und Emoji erraten, ob eine Freundin wirklich „passt schon“ meint.'},
+{t:'Grenzerweiterung',d:'Das Verschieben der Grenze in die Sphäre des Anderen hinein, etwa psychologisch: mehr über ihn wissen wollen und dürfen. Wie weit das geht, hängt von der Gesellschaftsstruktur ab.',q:'„… wird das Recht zu diesen psychologischen Grenzerweiterungen größer, das Interesse daran aber vielleicht geringer sein …“',e:'Eltern, die per Standortfreigabe sehen, wo ihr Kind gerade ist.'},
+{t:'Verräumlichung',d:'Eine soziale Grenze wird in eine Linie im Raum „investiert“ oder „projiziert“. Dadurch wird sie anschaulich, klar und sicher, aber auch starr.',q:'„… durch dessen Investierung in einer Linie im Raum gewinnt das Gegenseitigkeitsverhältnis … eine Klarheit und Sicherheit.“',e:'Eine Schranke vor dem Parkplatz, die Linie vor dem Bankschalter, Staatsgrenzen.'},
+{t:'Erstarrung',d:'Die Kehrseite der Verräumlichung: Eine räumlich fixierte Grenze ist schwer zu verändern, auch wenn sich die Beziehungen wandeln.',q:'„… freilich oft auch eine Erstarrung …“',e:'Eine Mauer bleibt stehen, auch wenn die Nachbarn längst befreundet sind.'},
+{t:'Status nascendi',d:'Lateinisch „im Zustand des Entstehens“. So bleibt eine Grenze, solange sie nicht räumlich fixiert ist: offen, unfertig, immer neu verhandelt.',q:'„… und deshalb immer sozusagen im status nascendi verharrt.“',e:'Wer in einer neuen Freundschaft wie viel von sich erzählt, ist noch offen.'},
+{t:'Wechselwirkung / Gegenseitigkeitsverhältnis',d:'Simmels Grundidee: Gesellschaft entsteht aus dem gegenseitigen Einwirken von Menschen. Auch die Grenze ist ein solches Verhältnis mit positiven und negativen Seiten.',q:'„… gewinnt das Gegenseitigkeitsverhältnis nach seinen positiven und negativen Seiten …“',e:'Die Grenze zu den Nachbarn verbindet auch: Man muss sich über sie verständigen.'},
+{t:'Formen der Vergesellschaftung',d:'Untertitel des Buchs. Simmel untersucht wiederkehrende Formen sozialer Beziehungen (Grenze, Geheimnis, Streit), getrennt von ihren Inhalten.',q:'„Soziologie. Untersuchungen über die Formen der Vergesellschaftung“ (1908)',e:'Die Form „Teilmitgliedschaft“ gibt es im Sportverein, im Orden und im Fitnessstudio.'},
+{t:'Teilhabe / Partizipation',d:'Das Maß, in dem jemand an einer Gruppe teilnimmt. Für Simmel ein „Begrenzungsproblem ersten Ranges“, weil Mitglieder in verschiedenem Maß dazugehören.',q:'„… Verschiedenheit der Maße, in denen einzelne Mitglieder von Kollektivgebilden an diesen teilhaben.“',e:'Ordentliche Studierende gegenüber Gasthörer:innen an der Uni.'},
+{t:'Kollektivgebilde / Gemeinschaft',d:'Eine Gruppe, Genossenschaft oder Vereinigung, an der Einzelne teilhaben.',q:'„… dass einzelne Mitglieder von Kollektivgebilden an diesen teilhaben.“',e:'Verein, Studienrichtung, WG, Discord-Server.'},
+{t:'Vollgenosse',d:'Ein Mitglied, das am ganzen Inhalt und Schicksal der Gruppe teilhat. Seine Rechte und Pflichten sind nicht im Voraus genau festgelegt.',q:'„… indem dieser an dem ganzen Inhalt und dem ganzen Schicksal der Vereinigung teilhat …“',e:'Ein Familienmitglied: Was die Familie trifft, trifft dich mit.'},
+{t:'Halb-, Viertels- oder Teilgenosse',d:'Ein Mitglied mit begrenzter Teilhabe. Seine Rechte und Pflichten sind genauer festgelegt und relativ unabhängig vom Gesamtschicksal der Gruppe.',q:'„Es ist bezeichnend und gerechtfertigt, dass die Rechte und Pflichten des Teilgenossen … genauer fixiert zu sein pflegen.“',e:'Fördermitglied im Verein: zahlt Beitrag, darf zum Fest, trainiert aber nicht mit.'},
+{t:'Intensität vs. Extensität',d:'Der Teilgenosse hat keine schwächere (Intensität), sondern eine weniger umfassende (Extensität) Beziehung zur Gruppe. Er ist mit bestimmten Seiten verbunden, nicht mit allen.',q:'„… also nicht ein Unterschied der Intensität, sondern der Extensität.“',e:'Ein Werkstudent kann sehr engagiert sein, ist aber nur für ein Projekt zuständig.'},
+{t:'Tragik der Zugehörigkeit',d:'Wenn die Gruppe jemanden nur teilweise zurechnet, er sich aber ganz zugehörig fühlt. Die äußere Grenze hat in ihm keine Entsprechung.',q:'„… es sich von sich aus ganz dahin gehörig fühlt, wo ihm nur eine partielle Zugehörigkeit eingeräumt wird.“',e:'Die Praktikantin, die sich als Teil des Teams fühlt, aber nicht zur Klausur eingeladen wird.'},
+{t:'Objektivierung',d:'Je genauer die Teilhabe begrenzt ist, desto sachlicher und unpersönlicher („objektiver“) wird das Verhältnis zur Gruppe.',q:'„Hier hat das Phänomen der Begrenzung … die Objektivierung des ganzen Verhältnisses als sein Korrelat hervorgetrieben.“',e:'Ein Vertrag mit Stundenzahl und Leistungsbeschreibung statt „Hilfe, wenn es gebraucht wird“.'},
+{t:'Dienstmädchen vs. Aufwartefrau',d:'Simmels Beispiel: Das Dienstmädchen gehört gliedmäßig-organisch zum Haus. Die Aufwartefrau ist für begrenzte Leistungen und Stunden gemietet, ihr Verhältnis ist rein objektiv.',q:'„… die Aufwartefrau dagegen ist für Leistungen gemietet, die nach Inhalt und Stundenzahl genau begrenzt sind.“',e:'Au-pair, das in der Familie lebt, gegenüber einer Reinigungskraft, die über eine App gebucht wird.'},
+{t:'Mittelalterliche Einung',d:'Eine Vereinigung, die den ganzen Menschen beanspruchte und dafür mit ihm solidarisch war (z. B. Zunft, Gilde).',q:'„… von der mittelalterlichen Einung, die den ganzen Menschen beanspruchte und dafür ihrerseits mit ihm solidarisch war …“',e:'Heute noch am ehesten: Kloster, Familie oder sehr enge Gemeinschaften.'},
+{t:'Moderne Vereinigung / Zweckverband',d:'Eine Vereinigung, die ein begrenztes Leistungsquantum gegen ein begrenztes Gegenleistungsquantum tauscht. Im reinen Zweckverband zählt nur der gemeinsame Zweck.',q:'„… die … nur ein begrenztes Leistungsquantum des Teilnehmers mit einem begrenzten Gegenleistungsquantum erwidert.“',e:'Fitnessstudio-Abo, Automobilclub, Streaming-Abo.'},
+{t:'Wergeld',d:'Im Mittelalter ein Sühnegeld für eine Tötung, an die Familie des Opfers gezahlt. Manche Gilden zahlten mit, andere nur bei „sittlicher“ Tat.',q:'„… wenn ein Genosse einen Mann aus Notwehr oder gerechter Rache erschlägt, sollen die andern zum Wergeld beisteuern.“',e:'Vergleichbar: Ein Verein übernimmt die Strafe für ein Mitglied, aber nur, wenn es nicht grob fahrlässig war.'},
+{t:'Tertiarier',d:'Laien, die sich einem Orden (Franziskus) anschließen, ohne Mönche zu werden. Für Simmel widerspricht diese genaue Abwägung von Drinnen und Draußen der Absolutheit des Religiösen.',q:'„Diese sorgfältige Abwägung des Drinnen und Draußen scheint mir mit der Absolutheit des religiösen Wesens denn doch nicht zusammenzugehen.“',e:'Ein „Light-Mitglied“ einer Glaubensgemeinschaft.'},
+{t:'Gemeindewiese / Reich Gottes',d:'Beispiele für Güter, bei denen sich die Beteiligten nicht gegenseitig begrenzen müssen: Jeder kann nutzen, ohne dem Anderen etwas wegzunehmen.',q:'„… das Reich Gottes, an dem jeder teilhaben und es ganz besitzen kann, ohne den Besitz des Andern dadurch zu verkürzen.“',e:'Wikipedia oder ein Open-Source-Programm: Deine Nutzung nimmt niemandem etwas weg.'}
+];
+
+const CARDS=[
+['Was meint Simmel mit „Jede Grenze ist ein seelisches, näher: ein soziologisches Geschehen“?','Grenzen entstehen zuerst zwischen Menschen, durch ihre Wechselwirkung. Die Linie im Raum ist nur die sichtbare Form eines sozialen Vorgangs.'],
+['Wann wird eine Grenze laut Simmel nötig?','Wenn die Interessen zweier Elemente demselben Objekt gelten. Nur eine Grenzlinie zwischen ihren Sphären macht Koexistenz möglich.'],
+['Rechtsgrenze vs. Machtgrenze?','Rechtsgrenze: Ende des Streits, weil festgelegt. Machtgrenze: vielleicht der Anfang des Streits, weil sie nur auf Kräften beruht.'],
+['Warum wissen wir über andere mehr, als sie uns zeigen?','Wir ergänzen die gezeigten Bruchstücke durch Schlüsse, Deutungen und Interpolationen zu einem ganzen Menschen. Ohne das könnten wir nicht mit ihm „rechnen“.'],
+['Welche zwei Rechte stehen sich im Persönlichkeitsbeispiel gegenüber?','Das soziale Recht auf Eindringen in den Anderen und sein Recht auf Diskretion (Privateigentum am seelischen Sein).'],
+['Wovon hängt ab, wo die Grenze der psychologischen Indiskretion liegt?','Von der Struktur des gesellschaftlichen Lebens: undifferenzierte vs. individualisierte Zeiten, und von der Art der Beziehung (Kaufleute, Eltern–Kinder, Diplomaten, Kriegskameraden).'],
+['Was bewirkt Verräumlichung einer Grenze?','Klarheit und Sicherheit, Festigkeit und Anschaulichkeit. Aber oft auch Erstarrung.'],
+['Was bedeutet „status nascendi“?','Zustand des Entstehens. So bleibt eine Grenze, solange sie nicht räumlich fixiert ist.'],
+['Warum erwähnt Simmel im Raum-Kapitel ein Beispiel ohne Raumbezug?','Als Kontrast: An der unsicheren Grenze zwischen Persönlichkeiten zeigt er, wie viel fester Grenzen durch Verräumlichung werden.'],
+['Welche drei Grenzen entstehen durch unterschiedliche Teilhabe?','1) zwischen Teilgenosse und Gesamtheit, 2) innerhalb der Gruppe (Reichweite von Rechten und Pflichten), 3) innerhalb des Individuums (Teil, der dazugehört, und Teil, der draußen bleibt).'],
+['Was ist die „Tragik“ der Teilzugehörigkeit?','Die Gruppe rechnet jemanden nur teilweise zu, er fühlt sich aber ganz zugehörig.'],
+['Warum sind die Rechte und Pflichten des Teilgenossen genauer fixiert?','Der Vollgenosse teilt das ganze Schicksal der Gruppe, das man nicht vorab festlegen kann. Der Teilgenosse ist nur mit bestimmten, angebbaren Seiten verbunden.'],
+['Intensität oder Extensität: Worin unterscheidet sich der Teilgenosse?','In der Extensität (Umfang der Beziehung), nicht in der Intensität (Stärke).'],
+['Was folgt aus genauer Begrenzung der Teilhabe?','Objektivierung: Das Verhältnis wird sachlicher und unpersönlicher.'],
+['Dienstmädchen vs. Aufwartefrau: Was zeigt das Beispiel?','Dienstmädchen: organisch zum Haus gehörig, teilt Stimmung und Schicksal. Aufwartefrau: nach Inhalt und Stunden begrenzt, rein objektives Verhältnis.'],
+['Was ist Simmels „größtes Beispiel“ für Begrenzung und Objektivierung?','Der Wandel von der mittelalterlichen Einung (beansprucht den ganzen Menschen) zur modernen Vereinigung (begrenzte Leistung gegen begrenzte Gegenleistung).'],
+['Was zeigt die angelsächsische Gilde mit dem Wergeld?','Eine Grenze zwischen Gesamtheit und Individuum: Das Handeln reicht nur in die Gruppe hinein, soweit es sittlich ist (Notwehr, gerechte Rache).'],
+['Was machten andere Gilden anders?','Keine Grenze: „let all bear it“. Eine dänische Gilde half einem Mörder sogar zur Flucht.'],
+['Warum kritisiert Simmel die Tertiarier?','Die genaue Abwägung von Drinnen und Draußen widerspricht der Absolutheit des Religiösen, das kein Mehr oder Weniger kennt.'],
+['Was zeigen Gemeindewiese und Reich Gottes?','Bei manchen Inhalten müssen sich die Beteiligten nicht gegenseitig begrenzen: Jeder kann teilhaben, ohne dem Anderen etwas wegzunehmen.'],
+['Wann und wo erschien der Text?','1908 in Simmels „Soziologie. Untersuchungen über die Formen der Vergesellschaftung“, Kap. IX (Raum), Exkurs S. 467–470.'],
+['Wozu dient der Text im Kurs?','Als Beispiel für Theorien als Werkzeuge: abstrakte Begriffe, mit denen man Alltagsbeobachtungen ordnen und theoretisieren kann.']
+];
+
+const QUIZ=[
+{q:'Was ist für Simmel eine Grenze in erster Linie?',o:['Eine räumliche Tatsache mit sozialen Folgen','Ein seelisches, näher ein soziologisches Geschehen','Eine juristische Festlegung des Staates','Eine natürliche Gegebenheit wie Flüsse oder Berge'],a:1,x:'„Jede Grenze ist ein seelisches, näher: ein soziologisches Geschehen.“ Der Raum gibt ihr nur eine feste Form.'},
+{q:'Wann wird laut Simmel eine Grenze zwischen zwei Elementen nötig?',o:['Wenn sie sich nicht kennen','Wenn ihre Interessen demselben Objekt gelten','Wenn sie verschiedenen Staaten angehören','Wenn einer mächtiger ist als der andere'],a:1,x:'Wo zwei Interessen dasselbe Objekt betreffen, hängt ihre Koexistenz an einer Grenzlinie zwischen ihren Sphären.'},
+{q:'Was unterscheidet die Rechtsgrenze von der Machtgrenze?',o:['Die Rechtsgrenze ist das Ende des Streites, die Machtgrenze vielleicht sein Anfang','Die Rechtsgrenze ist räumlich, die Machtgrenze seelisch','Die Machtgrenze ist stabiler als die Rechtsgrenze','Es gibt keinen Unterschied'],a:0,x:'Genau so formuliert es Simmel auf S. 467 f.'},
+{q:'Was bewirkt die Verräumlichung einer Grenze?',o:['Sie macht die Grenze unsichtbar','Sie bringt Klarheit und Sicherheit, oft aber auch Erstarrung','Sie hebt die Grenze auf','Sie macht die Grenze verhandelbarer'],a:1,x:'Durch die „Investierung in einer Linie im Raum“ gewinnt das Verhältnis Klarheit und Sicherheit, „freilich oft auch eine Erstarrung“.'},
+{q:'Was bedeutet „status nascendi“ im Text?',o:['Die Grenze ist abgeschafft','Die Grenze ist im Entstehen und noch nicht fest','Die Grenze ist gesetzlich geregelt','Die Grenze ist geheim'],a:1,x:'Solange eine Grenze nicht räumlich gestaltet ist, verharrt sie „sozusagen im status nascendi“, im Zustand des Entstehens.'},
+{q:'Welches Recht steht dem „sozialen Recht auf Eindringen in den Andern“ gegenüber?',o:['Das Recht auf Eigentum an Grund und Boden','Das Recht auf Diskretion','Das Recht auf Versammlung','Das Recht auf Mitgliedschaft'],a:1,x:'Dem Recht auf Eindringen steht das „Privateigentum an seinem seelischen Sein, sein Recht auf Diskretion“ gegenüber.'},
+{q:'Worin unterscheidet sich der Teilgenosse vom Vollgenossen laut Simmel?',o:['In der Intensität: Er ist weniger engagiert','In der Extensität: Seine Beziehung umfasst nur bestimmte Seiten der Gruppe','Er hat gar keine Rechte','Er gehört der Gruppe nicht an'],a:1,x:'„… nicht ein Unterschied der Intensität, sondern der Extensität.“'},
+{q:'Wessen Rechte und Pflichten sind laut Simmel genauer festgelegt?',o:['Die des Vollgenossen','Die des Teilgenossen','Bei beiden gleich','Bei keinem von beiden'],a:1,x:'Der Vollgenosse teilt das ganze Schicksal der Gruppe, das man nicht vorab festlegen kann. Beim Teilgenossen sind Rechte und Pflichten genauer fixiert.'},
+{q:'Was nennt Simmel die mögliche „Tragik“ der Teilzugehörigkeit?',o:['Dass der Teilgenosse mehr zahlen muss','Dass die Gruppe ihn nur teilweise zurechnet, er sich aber ganz zugehörig fühlt','Dass er aus der Gruppe ausgeschlossen wird','Dass er keine Freunde in der Gruppe hat'],a:1,x:'Die äußere Begrenzung durch die Gruppe hat in ihm keine Entsprechung: Er fühlt sich ganz dahin gehörig.'},
+{q:'Was zeigt das Beispiel Dienstmädchen vs. Aufwartefrau?',o:['Dass Hausarbeit früher schlechter bezahlt war','Dass genau begrenzte Teilhabe zu einem objektiven Verhältnis führt','Dass das Dienstmädchen weniger zum Haus gehört','Dass Verträge Beziehungen persönlicher machen'],a:1,x:'Die Aufwartefrau ist für begrenzte Leistungen und Stunden gemietet. Ihr Verhältnis zum Haus ist daher „durchaus exakt“ und objektiv.'},
+{q:'Welchen Wandel nennt Simmel „das größte Beispiel“?',o:['Von der Stadt zum Land','Von der mittelalterlichen Einung zur modernen, begrenzten Vereinigung','Vom Kaiserreich zur Republik','Von der Großfamilie zur Kleinfamilie'],a:1,x:'Die Einung beanspruchte den ganzen Menschen, die moderne Vereinigung tauscht begrenzte Leistung gegen begrenzte Gegenleistung.'},
+{q:'Was regelte die aristokratische angelsächsische Gilde des 11. Jahrhunderts?',o:['Alle zahlen immer für jedes Vergehen eines Mitglieds','Die Gilde zahlt mit am Wergeld nur bei Notwehr oder gerechter Rache','Mitglieder durften niemals kämpfen','Mördern wurde zur Flucht verholfen'],a:1,x:'Das Handeln des Einzelnen reicht nur so weit in die Gilde hinein, wie es sittlich ist. Die Fluchthilfe war die Regel einer dänischen Gilde.'},
+{q:'Warum passt für Simmel die Teilhabe der Tertiarier nicht recht?',o:['Weil sie zu teuer war','Weil die Absolutheit des Religiösen kein Mehr oder Weniger zulässt','Weil Laien nicht beten durften','Weil der Orden zu klein war'],a:1,x:'Die „sorgfältige Abwägung des Drinnen und Draußen“ widerspricht dem Inhalt der Gemeinschaft, der jedes Mehr oder Weniger ablehnt.'},
+{q:'Was haben Gemeindewiese und Reich Gottes gemeinsam?',o:['Beide gehören dem Staat','Beide zwingen die Beteiligten nicht zur gegenseitigen Begrenzung','Beide sind räumlich genau begrenzt','Beide sind nur für Vollgenossen zugänglich'],a:1,x:'Bei diesen Inhalten kann jeder teilhaben, ohne den Anteil des Anderen zu verkürzen.'},
+{q:'In welchem Werk und Jahr erschien der Exkurs?',o:['„Philosophie des Geldes“, 1900','„Soziologie. Untersuchungen über die Formen der Vergesellschaftung“, 1908','„Die Großstädte und das Geistesleben“, 1903','„Wirtschaft und Gesellschaft“, 1922'],a:1,x:'Simmel, Soziologie, 1908, Kap. IX, S. 467–470. „Wirtschaft und Gesellschaft“ ist von Max Weber.'},
+{q:'Wie hängt die Lage der Grenze zwischen Persönlichkeitssphären mit der Gesellschaft zusammen?',o:['Gar nicht, sie ist überall gleich','Sie steht in engster Wechselwirkung mit der Struktur des gesellschaftlichen Lebens','Sie wird nur vom Staat bestimmt','Sie hängt nur vom Charakter des Einzelnen ab'],a:1,x:'Simmel: Sie liegt anders in undifferenzierten als in individualisierten Zeiten, anders unter Kaufleuten als zwischen Eltern und Kindern.'}
+];
+
+const CONS=[
+{id:'grenze',t:'Grenze / Begrenzung',s:'Grenzlinie zwischen Sphären, z. B. bei Grundbesitz. Rechts- oder Machtgrenze.',x:['Fächer im WG-Kühlschrank mit Namensschild','Handtuch auf der Liege im Freibad','Ein Rucksack auf dem Nachbarsitz im Zug als „besetzt“'],w:'Viele Grenzen sind heute klein, kurzlebig und werden mit Gegenständen markiert, nicht mit Zäunen.',g:'Die Grenze trennt immer noch Ansprüche auf dasselbe Objekt (Platz, Essen, Zeit).'},
+{id:'sphaere',t:'Persönlichkeitssphäre und Diskretion',s:'Wie viel darf ich über einen Menschen erschließen? Unterschiedlich bei Kaufleuten, Eltern und Kindern, Diplomaten.',x:['Vor dem ersten Date das Instagram-Profil durchscrollen','„Gelesen“-Häkchen und Online-Status im Messenger','Freunde schauen dir über die Schulter aufs Handy'],w:'Digitale Spuren machen das „Eindringen“ viel leichter. Man braucht keine Deutung mehr, sondern scrollt einfach.',g:'Die Linie zwischen normalem Interesse und Indiskretion ist weiter prekär und wird ständig verhandelt.'},
+{id:'erweiterung',t:'Grenzerweiterung',s:'Psychologische Grenzerweiterung: in die Sphäre des Anderen vordringen.',x:['Eltern mit Standortfreigabe aufs Handy ihrer Kinder','Arbeitgeber, die Bewerber:innen googeln','Nachbarn, die per Videotürklingel sehen, wer kommt'],w:'Technik verschiebt Grenzen, ohne dass jemand fragen muss. Oft passiert es still.',g:'Wo die Grenze liegt, hängt wie bei Simmel von der Art der Beziehung ab (Eltern–Kind anders als Chef–Mitarbeiter).'},
+{id:'raum',t:'Verräumlichung',s:'Eine soziale Grenze wird zur Linie im Raum: klar und sicher, aber starr.',x:['Abstandslinie vor dem Bankschalter oder der Apotheke','Ruhezone in der Bibliothek, Raucherbereich am Bahnhof','Kopfhörer im Zug als Signal „nicht ansprechen“','Erste Reihe im Hörsaal: Wer sitzt da, wer nie?'],w:'Grenzen werden oft nur noch angedeutet (Bodenmarkierung, Kopfhörer) statt gemauert. Gleichzeitig entstehen digitale „Räume“ wie private Gruppenchats.',g:'Eine sichtbare Markierung macht klar, wer wohin gehört, und lässt sich schwer verschieben, auch wenn sie sinnlos geworden ist.'},
+{id:'teilhabe',t:'Teilhabe / Partizipation',s:'Voll-, Halb- und Viertelsgenossen in Genossenschaften und Gilden.',x:['Ordentliche Studierende gegenüber Gasthörer:innen oder Erasmus-Studierenden','Mitglied vs. Fördermitglied im Sportverein','Admin, Mitglied und stummer Mitleser in einer WhatsApp-Gruppe','Rollen auf einem Discord-Server'],w:'Teilhabe ist heute oft per Klick und in vielen feinen Stufen geregelt (Rollen, Rechte, Abo-Stufen).',g:'Wer nur teilweise dazugehört, hat genauer festgelegte Rechte und Pflichten.'},
+{id:'tragik',t:'Tragik der Teilzugehörigkeit',s:'Die Gruppe rechnet jemanden nur teilweise zu, er fühlt sich aber ganz zugehörig.',x:['Praktikant:in fühlt sich als Teil des Teams, ist aber nicht beim Team-Ausflug eingeladen','Neue:r Mitbewohner:in „auf Probe“','Leiharbeiter:in neben der Stammbelegschaft'],w:'Befristete und projektbezogene Arbeit ist viel häufiger als 1908.',g:'Das Gefühl, „nur halb dazuzugehören“, ist dasselbe geblieben.'},
+{id:'objektiv',t:'Objektivierung durch Begrenzung',s:'Dienstmädchen (organisch) vs. Aufwartefrau (stundenweise, objektiv). Einung vs. moderne Vereinigung.',x:['Au-pair in der Familie vs. Reinigungskraft über eine App gebucht','Fitnessstudio-Abo: Beitrag gegen Gerätenutzung, sonst nichts','Essenslieferung durch Gig-Worker, die man nie wieder sieht'],w:'Plattformen treiben die Begrenzung auf die Spitze: Leistung nach Minuten, Bewertung mit Sternen.',g:'Je genauer festgelegt ist, was jemand leistet, desto sachlicher und unpersönlicher wird die Beziehung.'},
+{id:'gemeinschaft',t:'Gemeinschaft und Inhalt',s:'Bei manchen Inhalten (Religion) wirkt Begrenzung widersprüchlich. Bei manchen Gütern (Gemeindewiese, Reich Gottes) muss niemand begrenzt werden.',x:['Wikipedia oder Open-Source-Software: Nutzung nimmt niemandem etwas weg','Freundschaft „nur fürs Lernen“ wirkt seltsam, weil Freundschaft ganz gemeint ist','Öffentlicher Park vs. Parkplatz mit begrenzten Stellplätzen'],w:'Digitale Güter sind oft wie die Gemeindewiese: unbegrenzt teilbar.',g:'Ob Begrenzung passt, hängt vom Inhalt der Beziehung ab.'}
+];
+
+/* ---------- SPEICHER ---------- */
+const KEY='steop-soz-v1';
+let S={read:{},cards:{},quiz:{best:null,last:null,runs:0},notes:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- START ---------- */
+function renderStart(){
+  const read=SECS.filter(s=>S.read[s.id]).length;
+  const ok=CARDS.filter((c,i)=>S.cards[i]==='ok').length;
+  const best=S.quiz.best;
+  const notes=CONS.filter(c=>(S.notes[c.id]||'').trim()).length;
+  const st=[
+    ['Abschnitte gelesen',read,SECS.length],
+    ['Karten gekonnt',ok,CARDS.length],
+    ['Bestes Quiz',best==null?0:best,QUIZ.length],
+    ['Eigene Beispiele',notes,CONS.length]
+  ];
+  $('stats').innerHTML=st.map(([l,v,m])=>`<div class="stat"><b>${v}<span style="font-size:.45em;color:var(--mute)"> / ${m}</span></b><span>${l}</span><div class="bar"><i style="width:${Math.round(v/m*100)}%"></i></div></div>`).join('');
+  $('mods').innerHTML=MODULES.map(m=>m.on?`<a class="mod on" href="#simmel-text"><span class="tag">aktiv</span><h3>${m.t}</h3><p>${m.d}</p></a>`:`<div class="mod"><span class="tag">kommt bald</span><h3>${m.t}</h3><p>${m.d}</p></div>`).join('');
+}
+
+/* ---------- TEXT ---------- */
+function renderText(){
+  $('secnav').innerHTML=SECS.map(s=>`<a href="#simmel-text" data-go="sec-${s.id}" class="${S.read[s.id]?'done':''}">${esc(s.t)}</a>`).join('');
+  $('secs').innerHTML=SECS.map(s=>`<article class="sec" id="sec-${s.id}"><h2>${s.t}</h2>${s.h}<button class="chk" data-read="${s.id}" aria-pressed="${!!S.read[s.id]}">${S.read[s.id]?'Verstanden':'Als verstanden markieren'}</button></article>`).join('');
+}
+
+/* ---------- GLOSSAR ---------- */
+function renderGl(){
+  const q=$('q').value.trim().toLowerCase();
+  const hl=s=>{const e=esc(s);if(!q)return e;const qi=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp(qi,'gi'),m=>`<mark>${m}</mark>`)};
+  const list=TERMS.filter(t=>!q||(t.t+' '+t.d+' '+t.e+' '+t.q).toLowerCase().includes(q));
+  $('glcnt').textContent=list.length+' von '+TERMS.length+' Begriffen';
+  $('gl').innerHTML=list.length?list.map(t=>`<div class="term"><h3>${hl(t.t)}</h3><div class="def">${hl(t.d)}</div><div class="ex"><b>Heute:</b> ${hl(t.e)}</div><div class="q">${hl(t.q)}</div></div>`).join(''):'<p>Kein Begriff gefunden. Versuch es mit einem kürzeren Wort.</p>';
+}
+
+/* ---------- KARTEN ---------- */
+let deck='all',order=[],pos=0,flipped=false;
+function buildDeck(){
+  order=CARDS.map((c,i)=>i).filter(i=>deck==='all'||(deck==='new'&&!S.cards[i])||(deck==='again'&&S.cards[i]==='again'));
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  pos=0;flipped=false;renderCard();
+}
+function renderCard(){
+  ['all','new','again'].forEach(d=>$('dk-'+d).setAttribute('aria-pressed',d===deck));
+  $('deckbar').innerHTML=CARDS.map((c,i)=>`<i class="${S.cards[i]==='ok'?'ok':S.cards[i]==='again'?'ag':''}"></i>`).join('');
+  const ok=CARDS.filter((c,i)=>S.cards[i]==='ok').length,ag=CARDS.filter((c,i)=>S.cards[i]==='again').length;
+  $('cardcnt').textContent=`${ok} gekonnt · ${ag} nochmal · ${CARDS.length-ok-ag} offen`;
+  if(!order.length){$('cardarea').innerHTML=`<div class="card"><b>Dieser Stapel ist leer.</b><span class="small mute" style="margin-top:8px">${deck==='again'?'Keine Karten zum Wiederholen. Stark!':'Alle Karten sind bearbeitet.'}</span></div><div class="cardbtns"><button class="big flip" data-deckset="all">Alle Karten mischen</button></div>`;return}
+  if(pos>=order.length){$('cardarea').innerHTML=`<div class="card"><b>Runde geschafft.</b><span class="small mute" style="margin-top:8px">${ok} von ${CARDS.length} Karten kannst du schon.</span></div><div class="cardbtns"><button class="big flip" data-deckset="${ag?'again':'all'}">${ag?'Die „Nochmal“-Karten üben':'Neu mischen'}</button></div>`;return}
+  const i=order[pos],[f,b]=CARDS[i];
+  $('cardarea').innerHTML=`<button class="card ${flipped?'back':''}" id="card" aria-label="Karte umdrehen"><small>Karte ${pos+1} von ${order.length} · ${flipped?'Antwort':'Frage'}</small>${flipped?`<span class="a">${esc(b)}</span>`:esc(f)}</button>`+(flipped?`<div class="cardbtns"><button class="big no" data-mark="again">Nochmal</button><button class="big yes" data-mark="ok">Kann ich</button></div>`:`<div class="cardbtns"><button class="big flip" data-flip="1">Antwort zeigen</button></div>`);
+}
+
+/* ---------- QUIZ ---------- */
+let qs=null;
+function startQuiz(only){
+  let ids=(only||QUIZ.map((q,i)=>i)).slice();
+  for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+  qs={ids,pos:0,right:0,wrong:[],ans:null,full:!only};renderQuiz();
+}
+function renderQuiz(){
+  const box=$('quiz');
+  if(!qs){
+    box.innerHTML=`<div class="qbox"><h3>${QUIZ.length} Fragen zum Simmel-Text</h3><p class="mute">${S.quiz.best==null?'Noch nicht gespielt.':`Bestes Ergebnis: ${S.quiz.best} von ${QUIZ.length} · Letztes: ${S.quiz.last} · ${S.quiz.runs} Durchgänge`}</p><button class="act" data-q="start">Quiz starten</button></div>`;return}
+  if(qs.pos>=qs.ids.length){
+    const n=qs.ids.length;
+    if(qs.full){S.quiz.last=qs.right;S.quiz.runs=(S.quiz.runs||0)+1;if(S.quiz.best==null||qs.right>S.quiz.best)S.quiz.best=qs.right;save();qs.full=false;qs.saved=true}
+    box.innerHTML=`<div class="qbox"><div class="score">${qs.right}/${n}</div><p>${qs.right===n?'Alles richtig. Den Text hast du drauf.':qs.right>=n*0.7?'Gut! Schau dir die Fehler noch einmal an.':'Lies die passenden Abschnitte nochmal und versuch es erneut.'}</p><div class="tools">${qs.wrong.length?`<button class="act" data-q="wrong">${qs.wrong.length} Fehler wiederholen</button>`:''}<button class="act alt" data-q="start">Neuer Durchgang</button></div></div>`;return}
+  const k=qs.ids[qs.pos],Q=QUIZ[k],A=qs.ans;
+  box.innerHTML=`<div class="qbox"><div class="qtop"><span>Frage ${qs.pos+1} von ${qs.ids.length}</span><span>${qs.right} richtig</span></div><div class="bar" style="margin:0 0 14px"><i style="width:${qs.pos/qs.ids.length*100}%"></i></div><h3>${esc(Q.q)}</h3><div class="opts">${Q.o.map((o,i)=>`<button class="opt ${A!=null?(i===Q.a?'right':i===A?'wrong':''):''}" data-opt="${i}" ${A!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${A!=null?`<div class="expl"><b>${A===Q.a?'Richtig.':'Leider falsch.'}</b> ${esc(Q.x)}</div><button class="act" data-q="next">${qs.pos+1<qs.ids.length?'Weiter':'Ergebnis ansehen'}</button>`:''}</div>`;
+}
+
+/* ---------- ALLTAG ---------- */
+function renderCons(){
+  $('cons').innerHTML=CONS.map(c=>`<div class="con read" style="max-width:none"><h3>${c.t}</h3><p class="small"><b>Bei Simmel:</b> ${esc(c.s)}</p><b class="small">Beispiele von heute</b><ul>${c.x.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="cmp"><div><b>Was ist anders als 1908?</b>${esc(c.w)}</div><div><b>Was ist gleich geblieben?</b>${esc(c.g)}</div></div><label for="n-${c.id}" class="small"><b>Mein eigenes Beispiel</b> (was hast du beobachtet, wo, wer war beteiligt?)</label><textarea id="n-${c.id}" data-note="${c.id}" placeholder="Beschreibe deine Beobachtung …">${esc(S.notes[c.id]||'')}</textarea><div class="saved" id="s-${c.id}"></div></div>`).join('');
+}
+
+/* ---------- ROUTING ---------- */
+const VIEWS={start:'start','simmel-text':'text','simmel-begriffe':'begriffe','simmel-karten':'karten','simmel-quiz':'quiz','simmel-alltag':'alltag'};
+function route(){
+  const h=location.hash.slice(1);const v=VIEWS[h]||'start';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('crumb').textContent=v==='start'?'Modul: Simmel, Soziale Begrenzung':'Simmel · '+({text:'Zusammenfassung',begriffe:'Begriffe',karten:'Karteikarten',quiz:'Quiz',alltag:'Alltag & Aufgabe'}[v]);
+  if(v==='start')renderStart();
+  if(v==='karten'&&!order.length&&pos===0)buildDeck();
+  window.scrollTo(0,0);
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.go){e.preventDefault();$(t.dataset.go)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  if(t.dataset.read){const id=t.dataset.read;S.read[id]=!S.read[id];save();t.setAttribute('aria-pressed',!!S.read[id]);t.textContent=S.read[id]?'Verstanden':'Als verstanden markieren';document.querySelector(`[data-go="sec-${id}"]`)?.classList.toggle('done',!!S.read[id]);return}
+  if(t.dataset.deck){deck=t.dataset.deck;buildDeck();return}
+  if(t.dataset.deckset){deck=t.dataset.deckset;buildDeck();return}
+  if(t.id==='card'||t.dataset.flip){flipped=!flipped;renderCard();return}
+  if(t.dataset.mark){S.cards[order[pos]]=t.dataset.mark;save();pos++;flipped=false;renderCard();return}
+  if(t.id==='resetCards'){S.cards={};save();buildDeck();return}
+  if(t.dataset.q==='start'){startQuiz();return}
+  if(t.dataset.q==='wrong'){startQuiz(qs.wrong.slice());return}
+  if(t.dataset.q==='next'){qs.pos++;qs.ans=null;renderQuiz();$('quiz').scrollIntoView({block:'start'});return}
+  if(t.dataset.opt!=null&&qs&&qs.ans==null){const a=+t.dataset.opt,k=qs.ids[qs.pos];qs.ans=a;if(a===QUIZ[k].a)qs.right++;else qs.wrong.push(k);renderQuiz();return}
+  if(t.id==='copyNotes'){
+    const txt='Simmel: Soziale Begrenzung · Meine Alltagsbeispiele\n\n'+CONS.map(c=>`${c.t}\n${(S.notes[c.id]||'').trim()||'(noch leer)'}`).join('\n\n');
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>$('copyMsg').textContent='Kopiert.',()=>$('copyMsg').textContent='Kopieren nicht erlaubt. Markiere den Text in den Feldern von Hand.');
+  }
+});
+let tm={};
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='q'){renderGl();return}
+  if(t.dataset.note){const id=t.dataset.note;S.notes[id]=t.value;clearTimeout(tm[id]);tm[id]=setTimeout(()=>{save();const s=$('s-'+id);if(s)s.textContent='Gespeichert'},400)}
+});
+addEventListener('hashchange',route);
+
+renderText();renderGl();renderCons();renderQuiz();buildDeck();route();
+}
+</script>
+</body>
+</html>
